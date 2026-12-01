@@ -499,7 +499,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6078746330863373576}
   - {fileID: 5076351594670617584}
   - {fileID: 3065819838185040460}
   - {fileID: 2827822977463271000}
@@ -2216,6 +2215,7 @@ MonoBehaviour:
   - ScoreMult: 0
     timer: 0
     HasReceivedRevisitBonus: 0
+    HasVisited: 0
     Cooldown: 0
     Scoremultreset: 0
     ScoreMultIsRunning: 0
@@ -2225,6 +2225,7 @@ MonoBehaviour:
   - ScoreMult: 0
     timer: 0
     HasReceivedRevisitBonus: 0
+    HasVisited: 0
     Cooldown: 0
     Scoremultreset: 0
     ScoreMultIsRunning: 0
@@ -2234,6 +2235,7 @@ MonoBehaviour:
   - ScoreMult: 0
     timer: 0
     HasReceivedRevisitBonus: 0
+    HasVisited: 0
     Cooldown: 0
     Scoremultreset: 0
     ScoreMultIsRunning: 0
@@ -2243,7 +2245,9 @@ MonoBehaviour:
   ScoreMultTimerLoop: 1
   ScoreLowPenaltyThreshold: 0.6
   Penalty: 5
+  EnterBonus: 0
   timer: 0
+  RevisitPoints: 0
   TimerReturn: 30
   Test: 0
 --- !u!114 &6634264387885740421 stripped
@@ -4749,13 +4753,44 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4116191889841761980, guid: 023a995cc1c69d04d80baabc66d83c87, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7796743537883603762}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 132956457666756630, guid: 023a995cc1c69d04d80baabc66d83c87, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1046503750466137948}
   m_SourcePrefab: {fileID: 100100000, guid: 023a995cc1c69d04d80baabc66d83c87, type: 3}
 --- !u!4 &2238600017962260148 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 4116191889841761980, guid: 023a995cc1c69d04d80baabc66d83c87, type: 3}
   m_PrefabInstance: {fileID: 2742336395385141256}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &2870736201535207454 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 132956457666756630, guid: 023a995cc1c69d04d80baabc66d83c87, type: 3}
+  m_PrefabInstance: {fileID: 2742336395385141256}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1046503750466137948
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2870736201535207454}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 969450aaea4e6444b978ae1a7c3ad4b1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
+  Playerpoints: 0
+  PlayerpointsSceneBonus: 0
+  PlayerpointsSceneDivition: 2
+  timeThreshold: 0
+  CategorizationDivitionThreshold: 0
+  Lookercategorization: 0
+  Cookercategorization: 0
+  test: 0
+  speed: 0
+  smoothing: 5
+  isLowSpeed: 0
 --- !u!4 &5745598178065180857 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7616373627306021041, guid: 023a995cc1c69d04d80baabc66d83c87, type: 3}
@@ -5252,6 +5287,7 @@ MonoBehaviour:
   - ScoreMult: 0
     timer: 0
     HasReceivedRevisitBonus: 0
+    HasVisited: 0
     Cooldown: 0
     Scoremultreset: 0
     ScoreMultIsRunning: 0
@@ -5261,6 +5297,7 @@ MonoBehaviour:
   - ScoreMult: 0
     timer: 0
     HasReceivedRevisitBonus: 0
+    HasVisited: 0
     Cooldown: 0
     Scoremultreset: 0
     ScoreMultIsRunning: 0
@@ -5270,6 +5307,7 @@ MonoBehaviour:
   - ScoreMult: 0
     timer: 0
     HasReceivedRevisitBonus: 0
+    HasVisited: 0
     Cooldown: 0
     Scoremultreset: 0
     ScoreMultIsRunning: 0
@@ -5279,7 +5317,9 @@ MonoBehaviour:
   ScoreMultTimerLoop: 1
   ScoreLowPenaltyThreshold: 0.5
   Penalty: 5
+  EnterBonus: 0
   timer: 0
+  RevisitPoints: 0
   TimerReturn: 30
   Test: 0
 --- !u!114 &9112491367533971354 stripped
@@ -5927,6 +5967,7 @@ MonoBehaviour:
   - ScoreMult: 0
     timer: 0
     HasReceivedRevisitBonus: 0
+    HasVisited: 0
     Cooldown: 0
     Scoremultreset: 0
     ScoreMultIsRunning: 0
@@ -5936,6 +5977,7 @@ MonoBehaviour:
   - ScoreMult: 0
     timer: 0
     HasReceivedRevisitBonus: 0
+    HasVisited: 0
     Cooldown: 0
     Scoremultreset: 0
     ScoreMultIsRunning: 0
@@ -5945,6 +5987,7 @@ MonoBehaviour:
   - ScoreMult: 0
     timer: 0
     HasReceivedRevisitBonus: 0
+    HasVisited: 0
     Cooldown: 0
     Scoremultreset: 0
     ScoreMultIsRunning: 0
@@ -5954,7 +5997,9 @@ MonoBehaviour:
   ScoreMultTimerLoop: 1
   ScoreLowPenaltyThreshold: 0.6
   Penalty: 5
+  EnterBonus: 0
   timer: 0
+  RevisitPoints: 0
   TimerReturn: 30
   Test: 0
 --- !u!114 &7983213084134222374 stripped
@@ -7578,66 +7623,4 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 7088247055191866553, guid: 071ad2d3d8860a842b06a6aa2afe2767, type: 3}
   m_PrefabInstance: {fileID: 8636834758778697844}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &8713182677159074511
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 8082033071064355421}
-    m_Modifications:
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -1.3186201
-      objectReference: {fileID: 0}
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0.9310601
-      objectReference: {fileID: 0}
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -5.8149204
-      objectReference: {fileID: 0}
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3323126749113194294, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-      propertyPath: m_Name
-      value: Playerstats
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
---- !u!4 &6078746330863373576 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3222179221798737863, guid: f85b28696e11767449d7dd55694cc94c, type: 3}
-  m_PrefabInstance: {fileID: 8713182677159074511}
   m_PrefabAsset: {fileID: 0}
