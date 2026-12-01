@@ -1,6 +1,8 @@
 
 using System.Collections;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder.MeshOperations;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
@@ -17,13 +19,12 @@ public class PlayerStats : MonoBehaviour
     [Tooltip("Bonus points from scene to scene")]
     public float PlayerpointsSceneBonus = 0;
 
-    [Tooltip("Bonus point from scene divition")]
+    //Dividere samlet point med 2 fra scene til scene så person har en chance for at vende frem eller tilbage fra hare->skilopadde eller omvendt.
+    [Tooltip("Divide points with X to go from scene to scene")]
     public float PlayerpointsSceneDivition = 2;
 
-    [Tooltip("How long the player needs to stand still for lowspeed")]
-    public float timeThreshold;
-
-    [Tooltip("Threshold between the two types")]
+    //Hvor mange point der er threshhold mellem de to grupper (sæt en værdi, den er 0 som standard)
+    [Tooltip("Float Threshold between the two types")]
     public float CategorizationDivitionThreshold;
 
     [Tooltip("Player is classified as a Looker")]
@@ -32,7 +33,10 @@ public class PlayerStats : MonoBehaviour
     [Tooltip("Player is classified as a Cooker")]
     public bool Cookercategorization;
 
-    //Coroutine for 
+    [Tooltip("How long the player needs to stand still for lowspeed")]
+    public float timeThreshold;
+
+    //Coroutine for speed
     private Coroutine speedCoroutine;
 
     public bool test;
@@ -48,17 +52,27 @@ public class PlayerStats : MonoBehaviour
     public bool isLowSpeed;
     private int previousSceneIndex;
 
+    private void OnApplicationQuit()
+    {
+        Debug.Log("All Stats Are Saved");
+        // ENABLE FOR SAVE!!!!*****************************************************
+        //SaveSystem.SaveAsNewFile();
+    }
+
     private void Awake()
     {
         // Remember the scene we start in
         previousSceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+        //Reset all stats saved
+        SaveSystem.ResetAllStats();
     }
 
     void Start()
     {
         // Speed position
         lastPosition = transform.position;
-
+        CategorizeUserPoint[] allPoints = FindObjectsByType<CategorizeUserPoint>(FindObjectsSortMode.None);
     }
 
     void OnEnable()
@@ -115,12 +129,15 @@ public class PlayerStats : MonoBehaviour
         SaveSystem.SaveStat1(Playerpoints);
 
         //Subtract point bonus or load stats
-        if (FirstTimeEnterScene2 == true)
+        if (FirstTimeEnterScene2)
         {
             Playerpoints = SaveSystem.Load().value2;
         }
-        else if (FirstTimeEnterScene2 == false)
+        else
         {
+            //Minus points for each interestpoint in start of scene (1 time call)
+            ActivateAllCategorizePoints();
+
             //First time in scene call (otherwise load the value)
             Pointbonuscalculation();
             Playerpoints = PlayerpointsZero + PlayerpointsSceneBonus;
@@ -140,12 +157,15 @@ public class PlayerStats : MonoBehaviour
         SaveSystem.SaveStat2(Playerpoints);
 
         //Subtract point bonus or load stats
-        if (FirstTimeEnterScene3 == true)
+        if (FirstTimeEnterScene3)
         {
             Playerpoints = SaveSystem.Load().value3;
         }
-        else if (FirstTimeEnterScene3 == false)
+        else
         {
+            //Minus points for each interestpoint in start of scene (1 time call)
+            ActivateAllCategorizePoints();
+
             //First time in scene call (otherwise load the value)
             Pointbonuscalculation();
             Playerpoints = PlayerpointsZero + PlayerpointsSceneBonus;
@@ -177,7 +197,19 @@ public class PlayerStats : MonoBehaviour
         Debug.Log(Application.persistentDataPath + "/save.json");
     }
 
-    private void Update()
+    public void ActivateAllCategorizePoints()
+    {
+        // Find all instances of CategorizeUserPoint
+        CategorizeUserPoint[] allPoints = FindObjectsByType<CategorizeUserPoint>(FindObjectsSortMode.None);
+
+        // Call the same function on every instance
+        foreach (CategorizeUserPoint point in allPoints)
+        {
+            point.FirstTimeSceneEnter();
+        }
+    }
+
+private void Update()
     {
 
         speedCoroutine = StartCoroutine(CheckPlayerSpeed());

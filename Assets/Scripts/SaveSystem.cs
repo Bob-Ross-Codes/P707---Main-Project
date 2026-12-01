@@ -8,7 +8,6 @@ public class SaveData
     public float value1;
     public float value2;
     public float value3;
-    public float value4;
 }
 
 public static class SaveSystem
@@ -28,11 +27,27 @@ public static class SaveSystem
         return new SaveData();
     }
 
+    // RESET ALL VALUES TO 0
+    public static void ResetAllStats()
+    {
+        SaveData data = new SaveData();
+
+        data.value1 = 0;
+        data.value2 = 0;
+        data.value3 = 0;
+
+        SaveAll(data);
+
+        Debug.Log("All stats have been reset to 0");
+    }
+
     // SAVE ALL DATA
     private static void SaveAll(SaveData data)
     {
         string json = JsonUtility.ToJson(data, true);
         File.WriteAllText(SavePath, json);
+
+        Debug.Log("SAVED TO: " + SavePath);
     }
 
     // SAVE INDIVIDUAL VALUES
@@ -54,13 +69,6 @@ public static class SaveSystem
     {
         SaveData data = Load();
         data.value3 = value;
-        SaveAll(data);
-    }
-
-    public static void SaveStat4(float value)
-    {
-        SaveData data = Load();
-        data.value4 = value;
         SaveAll(data);
     }
 

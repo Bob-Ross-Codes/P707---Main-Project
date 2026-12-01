@@ -62,15 +62,19 @@ public class CategorizeUserPoint : MonoBehaviour
 
     [Header("Dwelltime point count")]
 
-    // How often the multiplier increases.( 1 = 0.01)
+    // How often/speed the multiplier increases.( 1 = 0.01)
+    [Tooltip("How often/speed the multiplier increases.( 1 = 0.01)")]
     public float ScoreMultTimerLoop = 1f;
 
     // If the multiplier is equal to or below this value when the player exits, a penalty is applied.
-    public float ScoreLowPenaltyThreshold = 0.6f;
+    [Tooltip("If the multiplier is equal to or below this value when the player exits, a penalty is applied")]
+    public float ScoreLowPenaltyThreshold;
 
     // How many points the player loses if the multiplier is below the penalty threshold when exiting.
+    [Tooltip("How many points the player loses if the multiplier is below the penalty threshold when exiting")]
     public float Penalty;
 
+    [Tooltip("How many points the player gains when entering an InterestPoint")]
     // How many points the player gains when entering an InterestPoint
     public float EnterBonus;
 
@@ -78,9 +82,10 @@ public class CategorizeUserPoint : MonoBehaviour
     // A separate public timer variable.
     // (This timer is not the same as the timer stored inside ScenePointState)
     public float timer;
-
+    [Tooltip("How many points the player gains when reentering a previous visited InterestPoint")]
     public float RevisitPoints;
 
+    [Tooltip("How long the revisit timer should count before finishing")]
     // How long the revisit timer should count before finishing.
     public int TimerReturn = 30;
 
@@ -183,7 +188,7 @@ public class CategorizeUserPoint : MonoBehaviour
     }
 
     //Function first time a scene is entered minus playerpoints from the Enterbonus Minus the amount of states in each scene (3)
-    private void FirstTimeSceneEnter()
+    public void FirstTimeSceneEnter()
     {
         playerStats.Playerpoints -= EnterBonus;
     }

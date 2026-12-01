@@ -3292,6 +3292,10 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 1046503750466137948, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: timeThreshold
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 1840109662764784009, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: currentMode
       value: 0
@@ -3303,6 +3307,10 @@ PrefabInstance:
     - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: EnterBonus
       value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: ScoreLowPenaltyThreshold
+      value: 0.5
       objectReference: {fileID: 0}
     - target: {fileID: 2343724396911956662, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_IsActive
@@ -3352,6 +3360,10 @@ PrefabInstance:
       propertyPath: EnterBonus
       value: 2
       objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: ScoreLowPenaltyThreshold
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6067784093474588644, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -3374,7 +3386,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: RevisitPoints
-      value: 100
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7543083367612236498, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_IsActive
