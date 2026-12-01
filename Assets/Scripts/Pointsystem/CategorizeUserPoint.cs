@@ -95,6 +95,7 @@ public class CategorizeUserPoint : MonoBehaviour
 
         // Find out which scene we are currently in.
         UpdateSceneState();
+        FirstTimeSceneEnter();
     }
 
     private void Update()
@@ -184,7 +185,7 @@ public class CategorizeUserPoint : MonoBehaviour
     //Function first time a scene is entered minus playerpoints from the Enterbonus Minus the amount of states in each scene (3)
     private void FirstTimeSceneEnter()
     {
-        playerStats.Playerpoints = playerStats.Playerpoints - (EnterBonus * 3);
+        playerStats.Playerpoints -= EnterBonus;
     }
 
     //On exit
@@ -257,7 +258,6 @@ public class CategorizeUserPoint : MonoBehaviour
             CurrentState.HasVisited = true;
         }
         
-
         // Mark that the player is currently inside the interest point.
         CurrentState.IsInside = true;
 

@@ -76,25 +76,25 @@ public class PlayerStats : MonoBehaviour
         int currentSceneIndex = scene.buildIndex;
 
         // Scene 1 -> Scene 2
-        if (previousSceneIndex == 0 && currentSceneIndex == 1)
+        if (previousSceneIndex == 1 && currentSceneIndex == 2)
         {
             Scene2Forward();
         }
 
         // Scene 2 -> Scene 3
-        else if (previousSceneIndex == 1 && currentSceneIndex == 2)
+        else if (previousSceneIndex == 2 && currentSceneIndex == 3)
         {
             Scene3Forward();
         }
 
         // Scene 3 -> Scene 2
-        else if (previousSceneIndex == 2 && currentSceneIndex == 1)
+        else if (previousSceneIndex == 3 && currentSceneIndex == 2)
         {
             Scene2Backward();
         }
 
         // Scene 2 -> Scene 1
-        else if (previousSceneIndex == 1 && currentSceneIndex == 0)
+        else if (previousSceneIndex == 2 && currentSceneIndex == 1)
         {
             Scene1Backward();
         }
@@ -109,7 +109,7 @@ public class PlayerStats : MonoBehaviour
 
     void Scene2Forward()
     {
-        Debug.Log("State: Scene 2 - Forward");
+        Debug.Log("State: Scene 1 to 2 - Forward");
 
         //Save stats from scene 1
         //SaveSystem.SaveStat1(Playerpoints);
@@ -134,7 +134,7 @@ public class PlayerStats : MonoBehaviour
 
     void Scene3Forward()
     {
-        Debug.Log("State: Scene 2 - Forward");
+        Debug.Log("State: Scene 2 to 3 - Forward");
 
         //Save stats from scene 1
         //SaveSystem.SaveStat2(Playerpoints);
@@ -159,7 +159,7 @@ public class PlayerStats : MonoBehaviour
 
     void Scene2Backward()
     {
-        Debug.Log("State: Scene 2 - Backward");
+        Debug.Log("State: Scene 3 to 2 - Backward");
         //Playerpoints = SaveSystem.Load().value2;
         //Show save path 
         Debug.Log(Application.persistentDataPath + "/save.json");
@@ -168,7 +168,7 @@ public class PlayerStats : MonoBehaviour
 
     void Scene1Backward()
     {
-        Debug.Log("State: Scene 2 - Backward");
+        Debug.Log("State: Scene 2 to 1 - Backward");
         //Playerpoints = SaveSystem.Load().value1;
         //Show save path 
         Debug.Log(Application.persistentDataPath + "/save.json");
