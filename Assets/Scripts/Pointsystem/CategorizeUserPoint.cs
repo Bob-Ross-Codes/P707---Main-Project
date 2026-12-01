@@ -10,7 +10,7 @@ public class CategorizeUserPoint : MonoBehaviour
         [Header("Scene State")]
 
         // The current score multiplier for this element, Starts at 0.5 and can increase up to 2.0.
-        public float ScoreMult = 0.5f;
+        public float ScoreMult;
 
         // The revisit timer for THIS scene in this element.
         public float timer;
@@ -49,18 +49,19 @@ public class CategorizeUserPoint : MonoBehaviour
     // Names of the scenes that this script should recognize.
     public string[] SceneNames;
 
-
     // Stores one ScenePointState for every scene.
     public ScenePointState[] SceneStates;
-
 
     // A reference to the state belonging to the scene we are CURRENTLY inside.
     private ScenePointState CurrentState;
 
-    // Stores the index of the scene we are currently using. (-1 is no scene)
+    // Stores the index of the scene we are currently using.
     private int CurrentSceneIndex = -1;
 
     [Header("Dwelltime point count")]
+
+    //Reset Float when EXIT Interestpoint
+    public float OverallMultBeginning;
 
     // How often/speed the multiplier increases.( 1 = 0.01)
     [Tooltip("How often/speed the multiplier increases.( 1 = 0.01)")]
@@ -74,7 +75,7 @@ public class CategorizeUserPoint : MonoBehaviour
     [Tooltip("How many points the player loses if the multiplier is below the penalty threshold when exiting")]
     public float Penalty;
 
-    [Tooltip("How many points the player gains when entering an InterestPoint")]
+    [Tooltip("How many points the player gains when entering an InterestPoint. ALSO how many point they lose in the beginning * 3")]
     // How many points the player gains when entering an InterestPoint
     public float EnterBonus;
 
@@ -215,11 +216,11 @@ public class CategorizeUserPoint : MonoBehaviour
     {
         float Scoremulpoint;
 
-        // no valid scene state, then stop the function.
+        // No valid scene state, then stop the function.
         if (CurrentState == null)
             return;
 
-        // reset multiplier
+        // Reset multiplier
         CurrentState.Scoremultreset = false;
 
         // Stop the multiplier-running flag.
@@ -228,27 +229,34 @@ public class CategorizeUserPoint : MonoBehaviour
         // Player is no longer inside
         CurrentState.IsInside = false;
 
-
         // Reset dwell timer
         CurrentState.DwellTimer = 0f;
 
-        //Penalty if score is low
+        // Apply multiplier before resetting it
         if (CurrentState.ScoreMult <= ScoreLowPenaltyThreshold)
         {
-            // Subtract the global penalty amount from the player's points.
+            // Apply multiplier to reduce player points
+            playerStats.Playerpoints *= CurrentState.ScoreMult;
+
+            // Apply additional global penalty
             LosePoints(Penalty);
-            // Subtract the scoremult from the points also
-            Scoremulpoint = -CurrentState.ScoreMult;
         }
         else
         {
-            // Calculation of points given if over penalty
-            Scoremulpoint = CurrentState.ScoreMult;
+            // Calculate bonus relative to the baseline of 1
+            Scoremulpoint = playerStats.Playerpoints * (CurrentState.ScoreMult - 1f);
+
+            // Add bonus points
+            playerStats.Playerpoints += Scoremulpoint;
         }
 
-        //apply multiplierpoint to current points
-        playerStats.Playerpoints += CurrentState.ScoreMult;
+        // Round points to nearest whole number (to avoid small numbers from 1 to -1
+        playerStats.Playerpoints = Mathf.Round(playerStats.Playerpoints);
+
+        // Reset multiplier AFTER calculations
+        CurrentState.ScoreMult = OverallMultBeginning;
     }
+
 
     //On player enter
     public void WithinInterestPoint()
@@ -269,7 +277,7 @@ public class CategorizeUserPoint : MonoBehaviour
         if (!CurrentState.Scoremultreset)
         {
             // Set the multiplier back to its starting value.
-            CurrentState.ScoreMult = 0.5f;
+            CurrentState.ScoreMult = OverallMultBeginning;
 
             // Mark that the multiplier has now been reset.
             CurrentState.Scoremultreset = true;
