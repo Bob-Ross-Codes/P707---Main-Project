@@ -518,14 +518,12 @@ public sealed class IPLayoutController : MonoBehaviour
 
         if (debugDwellComplete)
         {
-            debugTimerLabel.text = "DWELL COMPLETE  ·  STUDIER";
+            debugTimerLabel.text = "STUDIER";
             return;
         }
 
-        int elapsedSeconds = Mathf.FloorToInt(debugDwellElapsed);
-        int totalSeconds = Mathf.CeilToInt(duration);
-        debugTimerLabel.text = string.Format("DWELL {0:00}:{1:00}  /  {2:00}:{3:00}",
-            elapsedSeconds / 60, elapsedSeconds % 60, totalSeconds / 60, totalSeconds % 60);
+        int remainingSeconds = Mathf.CeilToInt(Mathf.Max(0f, duration - debugDwellElapsed));
+        debugTimerLabel.text = string.Format("{0:00}:{1:00}", remainingSeconds / 60, remainingSeconds % 60);
     }
 
     private static void AddUnique(List<UnityEngine.Object> objects, UnityEngine.Object candidate)
