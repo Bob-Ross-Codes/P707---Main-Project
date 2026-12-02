@@ -50,6 +50,9 @@ public class CategorizeUserPoint : MonoBehaviour
         public bool HasInteracted;
         [Tooltip("State Which checks if the player has recieved penalty for the current interestpoint")]
         public bool HasPenalty;
+
+        [Tooltip("Total points gained or lost by this interest point state.")]
+        public float PointsEarnedOrLost;
     }
 
     [Header("Interest Point ID")]
@@ -294,6 +297,11 @@ public class CategorizeUserPoint : MonoBehaviour
             return;
 
         playerStats.Playerpoints += amountGain;
+
+        if (CurrentState != null)
+        {
+            CurrentState.PointsEarnedOrLost += amountGain;
+        }
     }
 
     //Regular PointLoss
@@ -303,5 +311,11 @@ public class CategorizeUserPoint : MonoBehaviour
             return;
 
         playerStats.Playerpoints -= amountLose;
+
+        if (CurrentState != null)
+        {
+            CurrentState.PointsEarnedOrLost -= amountLose;
+            //SaveSystem.SaveLeftScene1(CurrentState.PointsEarnedOrLost);
+        }
     }
 }

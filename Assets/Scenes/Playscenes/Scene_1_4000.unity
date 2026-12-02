@@ -3378,7 +3378,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5463786405986654989, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5604101351036880204, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_IsActive
@@ -10908,6 +10908,10 @@ PrefabInstance:
     - target: {fileID: 7103689693089217058, guid: b7e852fdb8f2afd418d3ba59234440d5, type: 3}
       propertyPath: m_Name
       value: Interestpoints 4000 FVT
+      objectReference: {fileID: 0}
+    - target: {fileID: 7103689693089217058, guid: b7e852fdb8f2afd418d3ba59234440d5, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
