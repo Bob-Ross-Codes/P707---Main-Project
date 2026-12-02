@@ -2213,38 +2213,46 @@ MonoBehaviour:
   - Scene_2_1130
   - Scene_3_1650
   SceneStates:
-  - DwellTime: 5
-    CooldownTimer: 10
-    CooldownBonus: 1
-    DwellTimer: 0
-    CooldownTimerCurrent: 0
-    CooldownReady: 0
-    IsInside: 0
+  - InterestPoint_TimeAmount: 30
+    TimeAmount_Timer: 0
     TimerCompleted: 0
-    HasInteracted: 0
-    HasReceivedCompletionBonus: 0
-  - DwellTime: 5
-    CooldownTimer: 10
-    CooldownBonus: 1
-    DwellTimer: 0
+    HasReadAndRecievedPoints: 0
+    CooldownTimer: 20
     CooldownTimerCurrent: 0
+    CooldownBonus: 2
     CooldownReady: 0
-    IsInside: 0
-    TimerCompleted: 0
+    CoolDownBonusRecieved: 0
+    HasExitedInterestPoint: 0
+    IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasReceivedCompletionBonus: 0
-  - DwellTime: 5
-    CooldownTimer: 10
-    CooldownBonus: 1
-    DwellTimer: 0
+    HasPenalty: 0
+  - InterestPoint_TimeAmount: 30
+    TimeAmount_Timer: 0
+    TimerCompleted: 0
+    HasReadAndRecievedPoints: 0
+    CooldownTimer: 20
     CooldownTimerCurrent: 0
+    CooldownBonus: 2
     CooldownReady: 0
-    IsInside: 0
-    TimerCompleted: 0
+    CoolDownBonusRecieved: 0
+    HasExitedInterestPoint: 0
+    IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasReceivedCompletionBonus: 0
+    HasPenalty: 0
+  - InterestPoint_TimeAmount: 30
+    TimeAmount_Timer: 0
+    TimerCompleted: 0
+    HasReadAndRecievedPoints: 0
+    CooldownTimer: 20
+    CooldownTimerCurrent: 0
+    CooldownBonus: 2
+    CooldownReady: 0
+    CoolDownBonusRecieved: 0
+    HasExitedInterestPoint: 0
+    IsInsideInterestPoint: 0
+    HasInteracted: 0
+    HasPenalty: 0
   EnterBonus: 1
-  ReturnBonus: 2
   Penalty: 3
   CompletionBonus: 2
 --- !u!114 &6634264387885740421 stripped
@@ -5295,38 +5303,46 @@ MonoBehaviour:
   - Scene_2_1130
   - Scene_3_1650
   SceneStates:
-  - DwellTime: 5
-    CooldownTimer: 10
-    CooldownBonus: 1
-    DwellTimer: 0
-    CooldownTimerCurrent: 0
-    CooldownReady: 0
-    IsInside: 0
+  - InterestPoint_TimeAmount: 30
+    TimeAmount_Timer: 0
     TimerCompleted: 0
-    HasInteracted: 0
-    HasReceivedCompletionBonus: 0
-  - DwellTime: 5
-    CooldownTimer: 10
-    CooldownBonus: 1
-    DwellTimer: 0
+    HasReadAndRecievedPoints: 0
+    CooldownTimer: 20
     CooldownTimerCurrent: 0
+    CooldownBonus: 2
     CooldownReady: 0
-    IsInside: 0
-    TimerCompleted: 0
+    CoolDownBonusRecieved: 0
+    HasExitedInterestPoint: 0
+    IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasReceivedCompletionBonus: 0
-  - DwellTime: 5
-    CooldownTimer: 10
-    CooldownBonus: 1
-    DwellTimer: 0
+    HasPenalty: 0
+  - InterestPoint_TimeAmount: 30
+    TimeAmount_Timer: 0
+    TimerCompleted: 0
+    HasReadAndRecievedPoints: 0
+    CooldownTimer: 20
     CooldownTimerCurrent: 0
+    CooldownBonus: 2
     CooldownReady: 0
-    IsInside: 0
-    TimerCompleted: 0
+    CoolDownBonusRecieved: 0
+    HasExitedInterestPoint: 0
+    IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasReceivedCompletionBonus: 0
+    HasPenalty: 0
+  - InterestPoint_TimeAmount: 30
+    TimeAmount_Timer: 0
+    TimerCompleted: 0
+    HasReadAndRecievedPoints: 0
+    CooldownTimer: 20
+    CooldownTimerCurrent: 0
+    CooldownBonus: 2
+    CooldownReady: 0
+    CoolDownBonusRecieved: 0
+    HasExitedInterestPoint: 0
+    IsInsideInterestPoint: 0
+    HasInteracted: 0
+    HasPenalty: 0
   EnterBonus: 1
-  ReturnBonus: 2
   Penalty: 3
   CompletionBonus: 2
 --- !u!114 &9112491367533971354 stripped
@@ -5972,38 +5988,46 @@ MonoBehaviour:
   - Scene_2_1130
   - Scene_3_1650
   SceneStates:
-  - DwellTime: 5
-    CooldownTimer: 10
-    CooldownBonus: 1
-    DwellTimer: 0
-    CooldownTimerCurrent: 0
-    CooldownReady: 0
-    IsInside: 0
+  - InterestPoint_TimeAmount: 30
+    TimeAmount_Timer: 0
     TimerCompleted: 0
-    HasInteracted: 0
-    HasReceivedCompletionBonus: 0
-  - DwellTime: 5
-    CooldownTimer: 10
-    CooldownBonus: 1
-    DwellTimer: 0
+    HasReadAndRecievedPoints: 0
+    CooldownTimer: 20
     CooldownTimerCurrent: 0
+    CooldownBonus: 2
     CooldownReady: 0
-    IsInside: 0
-    TimerCompleted: 0
+    CoolDownBonusRecieved: 0
+    HasExitedInterestPoint: 0
+    IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasReceivedCompletionBonus: 0
-  - DwellTime: 5
-    CooldownTimer: 10
-    CooldownBonus: 1
-    DwellTimer: 0
+    HasPenalty: 0
+  - InterestPoint_TimeAmount: 30
+    TimeAmount_Timer: 0
+    TimerCompleted: 0
+    HasReadAndRecievedPoints: 0
+    CooldownTimer: 20
     CooldownTimerCurrent: 0
+    CooldownBonus: 2
     CooldownReady: 0
-    IsInside: 0
-    TimerCompleted: 0
+    CoolDownBonusRecieved: 0
+    HasExitedInterestPoint: 0
+    IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasReceivedCompletionBonus: 0
+    HasPenalty: 0
+  - InterestPoint_TimeAmount: 30
+    TimeAmount_Timer: 0
+    TimerCompleted: 0
+    HasReadAndRecievedPoints: 0
+    CooldownTimer: 20
+    CooldownTimerCurrent: 0
+    CooldownBonus: 2
+    CooldownReady: 0
+    CoolDownBonusRecieved: 0
+    HasExitedInterestPoint: 0
+    IsInsideInterestPoint: 0
+    HasInteracted: 0
+    HasPenalty: 0
   EnterBonus: 1
-  ReturnBonus: 2
   Penalty: 3
   CompletionBonus: 2
 --- !u!114 &7983213084134222374 stripped

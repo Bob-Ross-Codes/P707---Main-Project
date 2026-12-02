@@ -72,9 +72,6 @@ public class CategorizeUserPoint : MonoBehaviour
     [Tooltip("Points awarded when entering an interest point for the first time.")]
     public float EnterBonus;
 
-    [Tooltip("Points awarded when returning.")]
-    public float ReturnBonus;
-
     [Tooltip("Points lost if the player exits before completing the timer.")]
     public float Penalty;
 
