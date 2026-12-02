@@ -3302,15 +3302,51 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: Penalty
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: EnterBonus
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: ScoreLowPenaltyThreshold
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].DwellTimer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[1].DwellTimer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[2].DwellTimer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].CooldownBonus
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].CooldownTimer
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[1].CooldownBonus
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[1].CooldownTimer
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[2].CooldownBonus
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2218740767908628112, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[2].CooldownTimer
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 2343724396911956662, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_IsActive
@@ -3354,15 +3390,51 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: Penalty
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: EnterBonus
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: ScoreLowPenaltyThreshold
       value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].DwellTimer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[1].DwellTimer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[2].DwellTimer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].CooldownBonus
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].CooldownTimer
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[1].CooldownBonus
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[1].CooldownTimer
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[2].CooldownBonus
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 5958023189296904119, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[2].CooldownTimer
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 6067784093474588644, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_IsActive
@@ -3378,15 +3450,55 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: Penalty
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: EnterBonus
-      value: 2
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: RevisitPoints
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].DwellTimer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[1].DwellTimer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[2].DwellTimer
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].CooldownBonus
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].CooldownTimer
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[1].CooldownBonus
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[1].CooldownTimer
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[2].CooldownBonus
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[2].CooldownTimer
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7421579801071964387, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: SceneStates.Array.data[0].InterestPoint_TimeAmount
+      value: 30
       objectReference: {fileID: 0}
     - target: {fileID: 7543083367612236498, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_IsActive
