@@ -8,14 +8,26 @@ public class CategorizeUserPoint : MonoBehaviour
     [System.Serializable]
     public class ScenePointState
     {
-        [Header("Timer Settings")]
+        [Header("Dwell Timer Settings")]
 
         [Tooltip("How many seconds the player must stay inside this point.")]
         public float DwellTime = 5f;
 
+        [Header("Cooldown Settings")]
+
+        [Tooltip("How many seconds after exiting before the player can receive the cooldown bonus.")]
+        public float CooldownTimer = 10f;
+
+        [Tooltip("Points awarded when entering after the cooldown has finished.")]
+        public float CooldownBonus = 1f;
+
         [Header("Runtime State")]
 
         public float DwellTimer;
+
+        public float CooldownTimerCurrent;
+
+        public bool CooldownReady;
 
         public bool IsInside;
 
@@ -43,16 +55,16 @@ public class CategorizeUserPoint : MonoBehaviour
 
     [Header("Points")]
 
-    [Tooltip("Points awarded when entering an interest point.")]
+    [Tooltip("Points awarded when entering an interest point for the first time.")]
     public float EnterBonus = 1f;
+
+    [Tooltip("Points awarded when returning.")]
+    public float ReturnBonus = 2f;
 
     [Tooltip("Points lost if the player exits before completing the timer.")]
     public float Penalty = 1f;
 
-    [Tooltip("Points lost if the player interacts with nothing and leaves.")]
-    public float PenaltyNoInteract = 1f;
-
-    [Tooltip("Points gained when the timer is completed. Set equal to Penalty if desired.")]
+    [Tooltip("Points gained when the timer is completed.")]
     public float CompletionBonus = 1f;
 
     private PlayerStats playerStats;
@@ -76,10 +88,26 @@ public class CategorizeUserPoint : MonoBehaviour
         if (CurrentState == null)
             return;
 
+        // COOLDOWN TIMER
+        // Counts while outside the interest point.
+        if (!CurrentState.IsInside && !CurrentState.CooldownReady)
+        {
+            CurrentState.CooldownTimerCurrent += Time.deltaTime;
+
+            if (CurrentState.CooldownTimerCurrent >= CurrentState.CooldownTimer)
+            {
+                CurrentState.CooldownTimerCurrent = CurrentState.CooldownTimer;
+
+                CurrentState.CooldownReady = true;
+            }
+        }
+
+        // Stop here if the player is outside.
         if (!CurrentState.IsInside)
             return;
 
-        // Increase the timer while the player is inside.
+        // DWELL TIMER
+        // Counts while the player is inside.
         if (!CurrentState.TimerCompleted)
         {
             CurrentState.DwellTimer += Time.deltaTime;
@@ -90,7 +118,7 @@ public class CategorizeUserPoint : MonoBehaviour
 
                 CurrentState.TimerCompleted = true;
 
-                // Player stayed long enough: award completion bonus.
+                // Award completion bonus only once per state.
                 if (!CurrentState.HasReceivedCompletionBonus)
                 {
                     CurrentState.HasReceivedCompletionBonus = true;
@@ -105,7 +133,6 @@ public class CategorizeUserPoint : MonoBehaviour
     {
         string sceneName = SceneManager.GetActiveScene().name;
 
-        // Detect a scene change and check the previous scene.
         if (TrackedSceneName != sceneName)
         {
             TrackedSceneName = sceneName;
@@ -135,7 +162,9 @@ public class CategorizeUserPoint : MonoBehaviour
         if (SceneStates == null || sceneIndex >= SceneStates.Length)
         {
             Debug.LogError("SceneStates is missing an entry for " + sceneName);
+
             CurrentState = null;
+            CurrentSceneIndex = -1;
             return;
         }
 
@@ -150,16 +179,29 @@ public class CategorizeUserPoint : MonoBehaviour
         if (CurrentState == null)
             return;
 
-        // Prevent multiple calls while already inside.
         if (CurrentState.IsInside)
             return;
 
         CurrentState.IsInside = true;
 
-        // Only award the entry bonus once per collider per scene.
+        // COOLDOWN BONUS
+        // Award only if the cooldown finished while outside.
+        if (CurrentState.CooldownReady)
+        {
+            GainPoints(CurrentState.CooldownBonus);
+
+            // Reset cooldown for the next exit.
+            CurrentState.CooldownReady = false;
+            CurrentState.CooldownTimerCurrent = 0f;
+        }
+
+        // FIRST INTERACTION BONUS
         if (!CurrentState.HasInteracted)
         {
-            PlayerStats.Instance.RegisterInterestPointInteraction(PointID);
+            if (PlayerStats.Instance != null)
+            {
+                PlayerStats.Instance.RegisterInterestPointInteraction(PointID);
+            }
 
             CurrentState.HasInteracted = true;
 
@@ -167,7 +209,6 @@ public class CategorizeUserPoint : MonoBehaviour
 
             InteractedPointIDs.Add(PointID);
 
-            // Start the timer for the first interaction.
             CurrentState.DwellTimer = 0f;
             CurrentState.TimerCompleted = false;
         }
@@ -184,26 +225,30 @@ public class CategorizeUserPoint : MonoBehaviour
 
         CurrentState.IsInside = false;
 
-        // Only apply the penalty if the player has not completed
-        // the timer and has not already received the completion bonus.
+        // Start the cooldown timer on exit.
+        CurrentState.CooldownTimerCurrent = 0f;
+        CurrentState.CooldownReady = false;
+
+        // Apply penalty if the dwell timer was not completed.
         if (!CurrentState.TimerCompleted &&
             !CurrentState.HasReceivedCompletionBonus)
         {
             LosePoints(Penalty);
         }
 
-        // Reset timer for the next interaction.
+        // Reset dwell timer.
         CurrentState.DwellTimer = 0f;
-
         CurrentState.TimerCompleted = false;
 
-        // Round the final score.
+        // Round the final score to the nearest 0.5.
         if (playerStats != null)
-            playerStats.Playerpoints = Mathf.Round(playerStats.Playerpoints * 2f) / 2f;
+        {
+            playerStats.Playerpoints =
+                Mathf.Round(playerStats.Playerpoints * 2f) / 2f;
+        }
     }
 
-    // Returns how many unique interest points were interacted with
-    // in the currently tracked scene.
+    // Returns the number of unique interest points interacted with.
     public int GetInteractedPointCount()
     {
         return InteractedPointIDs.Count;

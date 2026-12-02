@@ -3442,7 +3442,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9112491367533971354, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: RevisitBonus
+      value: Cooldownperiod
       objectReference: {fileID: 0}
     - target: {fileID: 9112491367533971354, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName

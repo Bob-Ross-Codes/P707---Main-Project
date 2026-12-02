@@ -67,13 +67,21 @@ public class PlayerStats : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        Debug.Log("All Stats Are Saved");
-        // ENABLE FOR SAVE!!!!*****************************************************
-        // If player ends on Scene 3 it saves the point value before ending
-        if (currentSceneIndex == 3)
+        Debug.Log("All Stats Are Saved"); 
+        // If player ends on a spesific scene it saves the point value before ending
+        if (currentSceneIndex == 1)
+        {
+            SaveSystem.SaveStat1(Playerpoints);
+        }
+        else if (currentSceneIndex == 2)
+        {
+            SaveSystem.SaveStat2(Playerpoints);
+        }
+        else if (currentSceneIndex == 3)
         {
             SaveSystem.SaveStat3(Playerpoints);
         }
+        // ENABLE TO CREATE SAVEFILE!!!!*****************************************************
         //SaveSystem.SaveAsNewFile();
     }
 
@@ -216,7 +224,6 @@ public class PlayerStats : MonoBehaviour
         }
         else
         {
-
             //First time in scene call (otherwise load the value)
             Playerpoints /= PlayerpointsSceneDivition;
             FirstTimeEnterScene3 = true;

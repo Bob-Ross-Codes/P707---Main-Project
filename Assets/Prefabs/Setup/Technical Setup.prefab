@@ -1848,7 +1848,7 @@ PrefabInstance:
       objectReference: {fileID: 6182301703005119589}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.size
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerEnter.m_PersistentCalls.m_Calls.Array.size
@@ -1940,7 +1940,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: RevisitBonus
+      value: Cooldownperiod
       objectReference: {fileID: 0}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
@@ -2207,49 +2207,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7140867c13df74148ad822482d4d90d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CategorizeUserPoint
+  PointID: Mid_Collider
   SceneNames:
   - Scene_1_4000
   - Scene_2_1130
   - Scene_3_1650
   SceneStates:
-  - ScoreMult: 0
-    timer: 0
-    HasReceivedRevisitBonus: 0
-    HasVisited: 0
-    Cooldown: 0
-    Scoremultreset: 0
-    ScoreMultIsRunning: 0
-    timerRunning: 0
+  - DwellTime: 5
+    CooldownTimer: 10
+    CooldownBonus: 1
     DwellTimer: 0
+    CooldownTimerCurrent: 0
+    CooldownReady: 0
     IsInside: 0
-  - ScoreMult: 0
-    timer: 0
-    HasReceivedRevisitBonus: 0
-    HasVisited: 0
-    Cooldown: 0
-    Scoremultreset: 0
-    ScoreMultIsRunning: 0
-    timerRunning: 0
+    TimerCompleted: 0
+    HasInteracted: 0
+    HasReceivedCompletionBonus: 0
+  - DwellTime: 5
+    CooldownTimer: 10
+    CooldownBonus: 1
     DwellTimer: 0
+    CooldownTimerCurrent: 0
+    CooldownReady: 0
     IsInside: 0
-  - ScoreMult: 0
-    timer: 0
-    HasReceivedRevisitBonus: 0
-    HasVisited: 0
-    Cooldown: 0
-    Scoremultreset: 0
-    ScoreMultIsRunning: 0
-    timerRunning: 0
+    TimerCompleted: 0
+    HasInteracted: 0
+    HasReceivedCompletionBonus: 0
+  - DwellTime: 5
+    CooldownTimer: 10
+    CooldownBonus: 1
     DwellTimer: 0
+    CooldownTimerCurrent: 0
+    CooldownReady: 0
     IsInside: 0
-  ScoreMultTimerLoop: 1
-  ScoreLowPenaltyThreshold: 0.6
-  Penalty: 5
-  EnterBonus: 0
-  timer: 0
-  RevisitPoints: 0
-  TimerReturn: 30
-  Test: 0
+    TimerCompleted: 0
+    HasInteracted: 0
+    HasReceivedCompletionBonus: 0
+  EnterBonus: 1
+  ReturnBonus: 2
+  Penalty: 3
+  CompletionBonus: 2
 --- !u!114 &6634264387885740421 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
@@ -4781,13 +4778,14 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerStats
   Playerpoints: 0
-  PlayerpointsSceneBonus: 0
+  MaxPlayerpoints: 3
+  MinPlayerpoints: -5
   PlayerpointsSceneDivition: 2
-  timeThreshold: 0
   CategorizationDivitionThreshold: 0
   Lookercategorization: 0
   Cookercategorization: 0
-  test: 0
+  timeThreshold: 0
+  PenaltyNoInteract: 3
   speed: 0
   smoothing: 5
   isLowSpeed: 0
@@ -4911,7 +4909,7 @@ PrefabInstance:
       objectReference: {fileID: 6182301703005119589}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.size
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerEnter.m_PersistentCalls.m_Calls.Array.size
@@ -5003,7 +5001,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: RevisitBonus
+      value: Cooldownperiod
       objectReference: {fileID: 0}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
@@ -5291,49 +5289,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7140867c13df74148ad822482d4d90d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CategorizeUserPoint
+  PointID: Left_Collider
   SceneNames:
   - Scene_1_4000
   - Scene_2_1130
   - Scene_3_1650
   SceneStates:
-  - ScoreMult: 0
-    timer: 0
-    HasReceivedRevisitBonus: 0
-    HasVisited: 0
-    Cooldown: 0
-    Scoremultreset: 0
-    ScoreMultIsRunning: 0
-    timerRunning: 0
+  - DwellTime: 5
+    CooldownTimer: 10
+    CooldownBonus: 1
     DwellTimer: 0
+    CooldownTimerCurrent: 0
+    CooldownReady: 0
     IsInside: 0
-  - ScoreMult: 0
-    timer: 0
-    HasReceivedRevisitBonus: 0
-    HasVisited: 0
-    Cooldown: 0
-    Scoremultreset: 0
-    ScoreMultIsRunning: 0
-    timerRunning: 0
+    TimerCompleted: 0
+    HasInteracted: 0
+    HasReceivedCompletionBonus: 0
+  - DwellTime: 5
+    CooldownTimer: 10
+    CooldownBonus: 1
     DwellTimer: 0
+    CooldownTimerCurrent: 0
+    CooldownReady: 0
     IsInside: 0
-  - ScoreMult: 0
-    timer: 0
-    HasReceivedRevisitBonus: 0
-    HasVisited: 0
-    Cooldown: 0
-    Scoremultreset: 0
-    ScoreMultIsRunning: 0
-    timerRunning: 0
+    TimerCompleted: 0
+    HasInteracted: 0
+    HasReceivedCompletionBonus: 0
+  - DwellTime: 5
+    CooldownTimer: 10
+    CooldownBonus: 1
     DwellTimer: 0
+    CooldownTimerCurrent: 0
+    CooldownReady: 0
     IsInside: 0
-  ScoreMultTimerLoop: 1
-  ScoreLowPenaltyThreshold: 0.5
-  Penalty: 5
-  EnterBonus: 0
-  timer: 0
-  RevisitPoints: 0
-  TimerReturn: 30
-  Test: 0
+    TimerCompleted: 0
+    HasInteracted: 0
+    HasReceivedCompletionBonus: 0
+  EnterBonus: 1
+  ReturnBonus: 2
+  Penalty: 3
+  CompletionBonus: 2
 --- !u!114 &9112491367533971354 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
@@ -5603,7 +5598,7 @@ PrefabInstance:
       objectReference: {fileID: 6182301703005119589}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.size
-      value: 4
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerEnter.m_PersistentCalls.m_Calls.Array.size
@@ -5695,7 +5690,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: RevisitBonus
+      value: Cooldownperiod
       objectReference: {fileID: 0}
     - target: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
       propertyPath: onPlayerExit.m_PersistentCalls.m_Calls.Array.data[3].m_MethodName
@@ -5971,49 +5966,46 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7140867c13df74148ad822482d4d90d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CategorizeUserPoint
+  PointID: Right_Collider
   SceneNames:
   - Scene_1_4000
   - Scene_2_1130
   - Scene_3_1650
   SceneStates:
-  - ScoreMult: 0
-    timer: 0
-    HasReceivedRevisitBonus: 0
-    HasVisited: 0
-    Cooldown: 0
-    Scoremultreset: 0
-    ScoreMultIsRunning: 0
-    timerRunning: 0
+  - DwellTime: 5
+    CooldownTimer: 10
+    CooldownBonus: 1
     DwellTimer: 0
+    CooldownTimerCurrent: 0
+    CooldownReady: 0
     IsInside: 0
-  - ScoreMult: 0
-    timer: 0
-    HasReceivedRevisitBonus: 0
-    HasVisited: 0
-    Cooldown: 0
-    Scoremultreset: 0
-    ScoreMultIsRunning: 0
-    timerRunning: 0
+    TimerCompleted: 0
+    HasInteracted: 0
+    HasReceivedCompletionBonus: 0
+  - DwellTime: 5
+    CooldownTimer: 10
+    CooldownBonus: 1
     DwellTimer: 0
+    CooldownTimerCurrent: 0
+    CooldownReady: 0
     IsInside: 0
-  - ScoreMult: 0
-    timer: 0
-    HasReceivedRevisitBonus: 0
-    HasVisited: 0
-    Cooldown: 0
-    Scoremultreset: 0
-    ScoreMultIsRunning: 0
-    timerRunning: 0
+    TimerCompleted: 0
+    HasInteracted: 0
+    HasReceivedCompletionBonus: 0
+  - DwellTime: 5
+    CooldownTimer: 10
+    CooldownBonus: 1
     DwellTimer: 0
+    CooldownTimerCurrent: 0
+    CooldownReady: 0
     IsInside: 0
-  ScoreMultTimerLoop: 1
-  ScoreLowPenaltyThreshold: 0.6
-  Penalty: 5
-  EnterBonus: 0
-  timer: 0
-  RevisitPoints: 0
-  TimerReturn: 30
-  Test: 0
+    TimerCompleted: 0
+    HasInteracted: 0
+    HasReceivedCompletionBonus: 0
+  EnterBonus: 1
+  ReturnBonus: 2
+  Penalty: 3
+  CompletionBonus: 2
 --- !u!114 &7983213084134222374 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 6055852282996525941, guid: eab0e05ac47558e48bcfe3ed47904368, type: 3}
