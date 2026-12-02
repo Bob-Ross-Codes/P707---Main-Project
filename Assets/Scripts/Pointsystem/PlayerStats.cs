@@ -74,7 +74,7 @@ public class PlayerStats : MonoBehaviour
         {
             SaveSystem.SaveStat3(Playerpoints);
         }
-        SaveSystem.SaveAsNewFile();
+        //SaveSystem.SaveAsNewFile();
     }
 
     private void Awake()
