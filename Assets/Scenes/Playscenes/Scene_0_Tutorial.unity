@@ -505,6 +505,11 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1907453278 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 267212991165975977, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+  m_PrefabInstance: {fileID: 1047634540057079005}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1991560988 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 6945934393537244874, guid: 41390cf68bb956648830133fee34b73e, type: 3}
@@ -538,18 +543,6 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 661607166024647650, guid: 41390cf68bb956648830133fee34b73e, type: 3}
-      propertyPath: rememberFirstZeroAcrossScenes
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 661607166024647650, guid: 41390cf68bb956648830133fee34b73e, type: 3}
-      propertyPath: 'objectsToEnableOnFirstZero.Array.data[1]'
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 661607166024647650, guid: 41390cf68bb956648830133fee34b73e, type: 3}
-      propertyPath: 'objectsToEnableOnFirstZero.Array.data[2]'
-      value: 
-      objectReference: {fileID: 32125390}
     - target: {fileID: 1774438531196775177, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: onFirstTimeEnter.m_PersistentCalls.m_Calls.Array.size
       value: 2
@@ -629,6 +622,10 @@ PrefabInstance:
     - target: {fileID: 1774438531196775177, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: onPlayerStayDurationMet.m_PersistentCalls.m_Calls.Array.data[3].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 1921569824680607940, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: fadeDuration
+      value: 0.7
       objectReference: {fileID: 0}
     - target: {fileID: 2771190394965560516, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: onFirstTimeEnter.m_PersistentCalls.m_Calls.Array.size
@@ -873,7 +870,7 @@ PrefabInstance:
     - target: {fileID: 4852058345383272440, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: onPlayerStayDurationMet.m_PersistentCalls.m_Calls.Array.data[7].m_Target
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 1907453278}
     - target: {fileID: 4852058345383272440, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: onPlayerStayDurationMet.m_PersistentCalls.m_Calls.Array.data[4].m_CallState
       value: 2
@@ -1138,22 +1135,6 @@ PrefabInstance:
       propertyPath: 'enableOnComplete.Array.data[4]'
       value: 
       objectReference: {fileID: 776775215}
-    - target: {fileID: 7545384155602822251, guid: 41390cf68bb956648830133fee34b73e, type: 3}
-      propertyPath: m_SizeDelta.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7545384155602822251, guid: 41390cf68bb956648830133fee34b73e, type: 3}
-      propertyPath: m_SizeDelta.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7545384155602822251, guid: 41390cf68bb956648830133fee34b73e, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7545384155602822251, guid: 41390cf68bb956648830133fee34b73e, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 8082033071064355421, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.54
@@ -1229,10 +1210,6 @@ PrefabInstance:
     - target: {fileID: 8173479409117545550, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: onPlayerStayDurationMet.m_PersistentCalls.m_Calls.Array.data[12].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
-      objectReference: {fileID: 0}
-    - target: {fileID: 8386369444674793855, guid: 41390cf68bb956648830133fee34b73e, type: 3}
-      propertyPath: m_IsActive
-      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
