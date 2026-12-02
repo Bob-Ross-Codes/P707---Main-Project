@@ -13,6 +13,9 @@ public class SceneSwitcher : MonoBehaviour
     // Lowest build index the player is currently allowed to load
     private int minAllowedBuildIndex = 0;
 
+    [Header("Transition Settings")]
+    [SerializeField] private SceneFader sceneFader;
+
     private void Awake()
     {
         int currentIndex = SceneManager.GetActiveScene().buildIndex;
@@ -54,7 +57,7 @@ public class SceneSwitcher : MonoBehaviour
         if (nextSceneIndex < SceneManager.sceneCountInBuildSettings)
         {
             UpdateMinimumAllowedIndex(nextSceneIndex);
-            SceneManager.LoadScene(nextSceneIndex);
+            TransitionToScene(nextSceneIndex);
         }
         else
         {
@@ -72,7 +75,7 @@ public class SceneSwitcher : MonoBehaviour
 
         if (prevSceneIndex >= minAllowedBuildIndex && prevSceneIndex >= 0)
         {
-            SceneManager.LoadScene(prevSceneIndex);
+            TransitionToScene(prevSceneIndex);
         }
         else
         {
@@ -113,7 +116,7 @@ public class SceneSwitcher : MonoBehaviour
             UpdateMinimumAllowedIndex(targetIndex);
         }
 
-        SceneManager.LoadScene(sceneName);
+        TransitionToScene(sceneName);
     }
 
     public void LoadLastAllowedScene()
@@ -127,11 +130,27 @@ public class SceneSwitcher : MonoBehaviour
 
         if (targetIndex >= minAllowed && targetIndex >= 0)
         {
-            SceneManager.LoadScene(targetIndex);
+            TransitionToScene(targetIndex);
         }
         else
         {
             Debug.Log($"[SceneSwitcher] Cannot go earlier than build index {minAllowed} from scene index {currentIndex}.");
         }
+    }
+
+    private void TransitionToScene(int buildIndex)
+    {
+        if (sceneFader != null)
+            sceneFader.FadeToScene(buildIndex);
+        else
+            SceneManager.LoadScene(buildIndex);
+    }
+
+    private void TransitionToScene(string sceneName)
+    {
+        if (sceneFader != null)
+            sceneFader.FadeToScene(sceneName);
+        else
+            SceneManager.LoadScene(sceneName);
     }
 }
