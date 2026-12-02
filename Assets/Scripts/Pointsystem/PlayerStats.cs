@@ -1,29 +1,37 @@
 
 using System.Collections;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.ProBuilder.MeshOperations;
 using UnityEngine.Rendering;
 using UnityEngine.SceneManagement;
 using UnityEngine.SocialPlatforms.Impl;
+using static UnityEditor.ShaderGraph.Internal.KeywordDependentCollection;
 using static UnityEngine.Rendering.HighDefinition.ScalableSettingLevelParameter;
 
 public class PlayerStats : MonoBehaviour
 {
+    public static PlayerStats Instance { get; private set; }
+
     [Header("Playerstats and Categorization")]
 
     [Tooltip("Amount of points")]
     public float Playerpoints;
 
-    [Tooltip("Bonus points from scene to scene")]
-    public float PlayerpointsSceneBonus = 0;
+    [Tooltip("MaxPoint")]
+    public float MaxPlayerpoints = 3f;
 
-    [Tooltip("Bonus point from scene divition")]
+    [Tooltip("MinPoint")]
+    public float MinPlayerpoints = -5f;
+
+    //Dividere samlet point med 2 fra scene til scene så person har en chance for at vende frem eller tilbage fra hare->skilopadde eller omvendt.
+    [Tooltip("Divide points with X to go from scene to scene")]
     public float PlayerpointsSceneDivition = 2;
 
-    [Tooltip("How long the player needs to stand still for lowspeed")]
-    public float timeThreshold;
-
-    [Tooltip("Threshold between the two types")]
+    //Hvor mange point der er threshhold mellem de to grupper (sæt en værdi, den er 0 som standard)
+    [Tooltip("Float Threshold between the two types")]
     public float CategorizationDivitionThreshold;
 
     [Tooltip("Player is classified as a Looker")]
@@ -32,7 +40,16 @@ public class PlayerStats : MonoBehaviour
     [Tooltip("Player is classified as a Cooker")]
     public bool Cookercategorization;
 
-    //Coroutine for 
+    [Tooltip("How long the player needs to stand still for lowspeed")]
+    public float timeThreshold;
+
+    [Header("Interest Point Penalty")]
+    public float PenaltyNoInteract = 1f;
+
+    // Tracks unique interest points interacted with in the current scene.
+    private HashSet<string> InteractedPointIDs = new HashSet<string>();
+
+    //Coroutine for speed
     private Coroutine speedCoroutine;
 
     public bool test;
@@ -48,17 +65,35 @@ public class PlayerStats : MonoBehaviour
     public bool isLowSpeed;
     private int previousSceneIndex;
 
+    private void OnApplicationQuit()
+    {
+        Debug.Log("All Stats Are Saved");
+        // ENABLE FOR SAVE!!!!*****************************************************
+        //SaveSystem.SaveAsNewFile();
+    }
+
     private void Awake()
     {
-        // Remember the scene we start in
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+
+        DontDestroyOnLoad(gameObject);
+
         previousSceneIndex = SceneManager.GetActiveScene().buildIndex;
+
+        SaveSystem.ResetAllStats();
     }
 
     void Start()
     {
         // Speed position
         lastPosition = transform.position;
-
+        CategorizeUserPoint[] allPoints = FindObjectsByType<CategorizeUserPoint>(FindObjectsSortMode.None);
     }
 
     void OnEnable()
@@ -71,9 +106,45 @@ public class PlayerStats : MonoBehaviour
         SceneManager.sceneLoaded -= OnSceneLoaded;
     }
 
+    // Called by CategorizeUserPoint when an interest point is successfully interacted with.
+    public void RegisterInterestPointInteraction(string pointID)
+    {
+        if (string.IsNullOrEmpty(pointID))
+            return;
+
+        InteractedPointIDs.Add(pointID);
+    }
+
+
+    // Checks whether the player interacted with zero points in the previous scene.
+    private void CheckIfZeroInterestPointsInteracted()
+    {
+        if (InteractedPointIDs.Count == 0)
+        {
+            Debug.Log("Player interacted with 0 interest points in scene.");
+
+            Playerpoints -= PenaltyNoInteract;
+        }
+        else
+        {
+            Debug.Log("Player interacted with " + InteractedPointIDs.Count +
+                      " interest points in the previous scene.");
+        }
+
+        // Clear interaction tracking for the next scene.
+        InteractedPointIDs.Clear();
+    }
+
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
         int currentSceneIndex = scene.buildIndex;
+
+        // Check the previous scene BEFORE changing scenes.
+        if (previousSceneIndex != currentSceneIndex &&
+            previousSceneIndex >= 1 && previousSceneIndex <= 3)
+        {
+            CheckIfZeroInterestPointsInteracted();
+        }
 
         // Scene 1 -> Scene 2
         if (previousSceneIndex == 1 && currentSceneIndex == 2)
@@ -102,11 +173,6 @@ public class PlayerStats : MonoBehaviour
         previousSceneIndex = currentSceneIndex;
     }
 
-    void Pointbonuscalculation()
-    {
-        PlayerpointsSceneBonus = Playerpoints / PlayerpointsSceneDivition;
-    }
-
     void Scene2Forward()
     {
         Debug.Log("State: Scene 1 to 2 - Forward");
@@ -115,15 +181,14 @@ public class PlayerStats : MonoBehaviour
         SaveSystem.SaveStat1(Playerpoints);
 
         //Subtract point bonus or load stats
-        if (FirstTimeEnterScene2 == true)
+        if (FirstTimeEnterScene2)
         {
             Playerpoints = SaveSystem.Load().value2;
         }
-        else if (FirstTimeEnterScene2 == false)
+        else
         {
             //First time in scene call (otherwise load the value)
-            Pointbonuscalculation();
-            Playerpoints = PlayerpointsZero + PlayerpointsSceneBonus;
+            Playerpoints /= PlayerpointsSceneDivition;
             FirstTimeEnterScene2 = true;
         }
 
@@ -140,15 +205,15 @@ public class PlayerStats : MonoBehaviour
         SaveSystem.SaveStat2(Playerpoints);
 
         //Subtract point bonus or load stats
-        if (FirstTimeEnterScene3 == true)
+        if (FirstTimeEnterScene3)
         {
             Playerpoints = SaveSystem.Load().value3;
         }
-        else if (FirstTimeEnterScene3 == false)
+        else
         {
+
             //First time in scene call (otherwise load the value)
-            Pointbonuscalculation();
-            Playerpoints = PlayerpointsZero + PlayerpointsSceneBonus;
+            Playerpoints /= PlayerpointsSceneDivition;
             FirstTimeEnterScene3 = true;
         }
 
@@ -177,8 +242,9 @@ public class PlayerStats : MonoBehaviour
         Debug.Log(Application.persistentDataPath + "/save.json");
     }
 
-    private void Update()
+private void Update()
     {
+        Playerpoints = Mathf.Clamp(Playerpoints, MinPlayerpoints, MaxPlayerpoints);
 
         speedCoroutine = StartCoroutine(CheckPlayerSpeed());
 
