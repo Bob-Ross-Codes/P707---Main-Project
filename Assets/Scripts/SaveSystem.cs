@@ -5,15 +5,14 @@ using System.IO;
 [System.Serializable]
 public class SaveData
 {
-    public float value1;
-    public float value2;
-    public float value3;
+    public float Scene_1_Score;
+    public float Scene_2_Score;
+    public float Scene_3_Score;
 }
 
 public static class SaveSystem
 {
-    private static string SavePath =>
-        Application.persistentDataPath + "/save.json";
+    private static string SavePath = @"C:\Users\MED707 - E26\Documents\PointData_Json\save.json";
 
     // LOAD ALL DATA
     public static SaveData Load()
@@ -32,9 +31,9 @@ public static class SaveSystem
     {
         SaveData data = new SaveData();
 
-        data.value1 = 0;
-        data.value2 = 0;
-        data.value3 = 0;
+        data.Scene_1_Score = 0;
+        data.Scene_2_Score = 0;
+        data.Scene_3_Score = 0;
 
         SaveAll(data);
 
@@ -54,21 +53,21 @@ public static class SaveSystem
     public static void SaveStat1(float value)
     {
         SaveData data = Load();
-        data.value1 = value;
+        data.Scene_1_Score = value;
         SaveAll(data);
     }
 
     public static void SaveStat2(float value)
     {
         SaveData data = Load();
-        data.value2 = value;
+        data.Scene_2_Score = value;
         SaveAll(data);
     }
 
     public static void SaveStat3(float value)
     {
         SaveData data = Load();
-        data.value3 = value;
+        data.Scene_3_Score = value;
         SaveAll(data);
     }
 

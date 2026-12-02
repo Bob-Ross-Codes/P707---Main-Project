@@ -51,8 +51,6 @@ public class PlayerStats : MonoBehaviour
 
     //Coroutine for speed
     private Coroutine speedCoroutine;
-
-    public bool test;
     private bool FirstTimeEnterScene2 = false;
     private bool FirstTimeEnterScene3 = false;
     private float PlayerpointsZero = 0;
@@ -65,10 +63,25 @@ public class PlayerStats : MonoBehaviour
     public bool isLowSpeed;
     private int previousSceneIndex;
 
+    private int currentSceneIndex;
+
     private void OnApplicationQuit()
     {
-        Debug.Log("All Stats Are Saved");
-        // ENABLE FOR SAVE!!!!*****************************************************
+        Debug.Log("All Stats Are Saved"); 
+        // If player ends on a spesific scene it saves the point value before ending
+        if (currentSceneIndex == 1)
+        {
+            SaveSystem.SaveStat1(Playerpoints);
+        }
+        else if (currentSceneIndex == 2)
+        {
+            SaveSystem.SaveStat2(Playerpoints);
+        }
+        else if (currentSceneIndex == 3)
+        {
+            SaveSystem.SaveStat3(Playerpoints);
+        }
+        // ENABLE TO CREATE SAVEFILE!!!!*****************************************************
         //SaveSystem.SaveAsNewFile();
     }
 
@@ -137,7 +150,7 @@ public class PlayerStats : MonoBehaviour
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        int currentSceneIndex = scene.buildIndex;
+        currentSceneIndex = scene.buildIndex;
 
         // Check the previous scene BEFORE changing scenes.
         if (previousSceneIndex != currentSceneIndex &&
@@ -183,7 +196,7 @@ public class PlayerStats : MonoBehaviour
         //Subtract point bonus or load stats
         if (FirstTimeEnterScene2)
         {
-            Playerpoints = SaveSystem.Load().value2;
+            Playerpoints = SaveSystem.Load().Scene_2_Score;
         }
         else
         {
@@ -207,11 +220,10 @@ public class PlayerStats : MonoBehaviour
         //Subtract point bonus or load stats
         if (FirstTimeEnterScene3)
         {
-            Playerpoints = SaveSystem.Load().value3;
+            Playerpoints = SaveSystem.Load().Scene_3_Score;
         }
         else
         {
-
             //First time in scene call (otherwise load the value)
             Playerpoints /= PlayerpointsSceneDivition;
             FirstTimeEnterScene3 = true;
@@ -228,7 +240,7 @@ public class PlayerStats : MonoBehaviour
         SaveSystem.SaveStat3(Playerpoints);
 
         Debug.Log("State: Scene 3 to 2 - Backward");
-        Playerpoints = SaveSystem.Load().value2;
+        Playerpoints = SaveSystem.Load().Scene_2_Score;
         //Show save path 
         Debug.Log(Application.persistentDataPath + "/save.json");
         
@@ -237,7 +249,7 @@ public class PlayerStats : MonoBehaviour
     void Scene1Backward()
     {
         Debug.Log("State: Scene 2 to 1 - Backward");
-        Playerpoints = SaveSystem.Load().value1;
+        Playerpoints = SaveSystem.Load().Scene_1_Score;
         //Show save path 
         Debug.Log(Application.persistentDataPath + "/save.json");
     }
@@ -258,11 +270,6 @@ private void Update()
             Lookercategorization = false;
             Cookercategorization = true;
         }
-
-
-
-
-
 
         //***********************************
         //ALL BELOW IS PLAYERSPEED
