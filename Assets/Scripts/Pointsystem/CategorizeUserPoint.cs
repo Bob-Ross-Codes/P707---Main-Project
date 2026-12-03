@@ -88,6 +88,30 @@ public class CategorizeUserPoint : MonoBehaviour
 
     private static string TrackedSceneName;
 
+
+    private void OnApplicationQuit()
+    {
+        if (SceneStates == null || SceneNames == null)
+            return;
+
+        int count = Mathf.Min(
+            SceneStates.Length,
+            SceneNames.Length
+        );
+
+        for (int i = 0; i < count; i++)
+        {
+            if (SceneStates[i] == null)
+                continue;
+
+            SaveSystem.SavePointValue(
+                PointID,
+                SceneNames[i],
+                SceneStates[i].PointsEarnedOrLost
+            );
+        }
+    }
+
     private void Start()
     {
         //Find playerstats for safety and Update scenestate to begin with
