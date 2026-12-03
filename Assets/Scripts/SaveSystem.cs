@@ -1,20 +1,33 @@
 
 using UnityEngine;
 using System.IO;
+using System.Collections.Generic;
+
+[System.Serializable]
+public class PointValueData
+{
+    public string PointID;
+    public string SceneName;
+    public float PointsEarnedOrLost;
+}
 
 [System.Serializable]
 public class SaveData
 {
-    public float value1;
-    public float value2;
-    public float value3;
-    public float value4;
+    // Scene scores
+    public float Scene_1_Score;
+    public float Scene_2_Score;
+    public float Scene_3_Score;
+
+    // Individual interest point values
+    public List<PointValueData> PointValues =
+        new List<PointValueData>();
 }
 
 public static class SaveSystem
 {
-    private static string SavePath =>
-        Application.persistentDataPath + "/save.json";
+    private static string SavePath =
+        @"C:\Users\MED707 - E26\Documents\PointData_Json\save.json";
 
     // LOAD ALL DATA
     public static SaveData Load()
@@ -22,7 +35,17 @@ public static class SaveSystem
         if (File.Exists(SavePath))
         {
             string json = File.ReadAllText(SavePath);
-            return JsonUtility.FromJson<SaveData>(json);
+
+            SaveData data =
+                JsonUtility.FromJson<SaveData>(json);
+
+            if (data == null)
+                data = new SaveData();
+
+            if (data.PointValues == null)
+                data.PointValues = new List<PointValueData>();
+
+            return data;
         }
 
         return new SaveData();
@@ -31,58 +54,136 @@ public static class SaveSystem
     // SAVE ALL DATA
     private static void SaveAll(SaveData data)
     {
+        Directory.CreateDirectory(
+            Path.GetDirectoryName(SavePath)
+        );
+
         string json = JsonUtility.ToJson(data, true);
+
         File.WriteAllText(SavePath, json);
+
+        Debug.Log("SAVED TO: " + SavePath);
     }
 
-    // SAVE INDIVIDUAL VALUES
+    // SAVE INDIVIDUAL INTEREST POINT VALUE
+    public static void SavePointValue(
+        string pointID,
+        string sceneName,
+        float points)
+    {
+        if (string.IsNullOrEmpty(pointID))
+        {
+            Debug.LogError("PointID is missing!");
+            return;
+        }
+
+        SaveData data = Load();
+
+        // Find the existing entry for this point and scene.
+        PointValueData existing = data.PointValues.Find(
+            x => x.PointID == pointID &&
+                 x.SceneName == sceneName
+        );
+
+        if (existing != null)
+        {
+            // Update existing value.
+            existing.PointsEarnedOrLost = points;
+        }
+        else
+        {
+            // Create a new entry.
+            PointValueData newEntry = new PointValueData();
+
+            newEntry.PointID = pointID;
+            newEntry.SceneName = sceneName;
+            newEntry.PointsEarnedOrLost = points;
+
+            data.PointValues.Add(newEntry);
+        }
+
+        SaveAll(data);
+
+        Debug.Log(
+            "Saved point: " + pointID +
+            " | Scene: " + sceneName +
+            " | Value: " + points
+        );
+    }
+
+    // GET INDIVIDUAL INTEREST POINT VALUE
+    public static float GetPointValue(
+        string pointID,
+        string sceneName)
+    {
+        SaveData data = Load();
+
+        PointValueData entry = data.PointValues.Find(
+            x => x.PointID == pointID &&
+                 x.SceneName == sceneName
+        );
+
+        if (entry != null)
+            return entry.PointsEarnedOrLost;
+
+        return 0f;
+    }
+
+    // RESET ALL VALUES TO 0
+    public static void ResetAllStats()
+    {
+        SaveData data = new SaveData();
+
+        data.Scene_1_Score = 0;
+        data.Scene_2_Score = 0;
+        data.Scene_3_Score = 0;
+
+        // Clear all individual point values.
+        data.PointValues.Clear();
+
+        SaveAll(data);
+
+        Debug.Log("All stats have been reset to 0");
+    }
+
+    // SAVE SCENE SCORES
     public static void SaveStat1(float value)
     {
         SaveData data = Load();
-        data.value1 = value;
+        data.Scene_1_Score = value;
         SaveAll(data);
     }
 
     public static void SaveStat2(float value)
     {
         SaveData data = Load();
-        data.value2 = value;
+        data.Scene_2_Score = value;
         SaveAll(data);
     }
 
     public static void SaveStat3(float value)
     {
         SaveData data = Load();
-        data.value3 = value;
+        data.Scene_3_Score = value;
         SaveAll(data);
     }
 
-    public static void SaveStat4(float value)
-    {
-        SaveData data = Load();
-        data.value4 = value;
-        SaveAll(data);
-    }
-
+    // SAVE AS NEW FILE
     public static void SaveAsNewFile()
     {
-        // Load current values
         SaveData data = Load();
 
-        // Convert to JSON
         string json = JsonUtility.ToJson(data, true);
 
-        // Create unique filename using timestamp
         string fileName = "save_" +
-            System.DateTime.Now.ToString("yyyy-MM-dd_HHmmss")
-            + ".json";
+            System.DateTime.Now.ToString(
+                "yyyy-MM-dd_HHmmss"
+            ) + ".json";
 
-        // Create folder if it doesn't exist
         Directory.CreateDirectory(
             Path.GetDirectoryName(SavePath)
         );
 
-        // Save as a new file
         string newPath = Path.Combine(
             Path.GetDirectoryName(SavePath),
             fileName
