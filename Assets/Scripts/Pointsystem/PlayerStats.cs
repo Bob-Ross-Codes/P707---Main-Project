@@ -135,10 +135,10 @@ public class PlayerStats : MonoBehaviour
     // Checks whether the player interacted with zero points in the previous scene.
     private void CheckIfZeroInterestPointsInteracted()
 {
-    int interactedCount = InteractedPointIDs.Count;
+    float interactedCount = InteractedPointIDs.Count;
 
     // Calculate penalty.
-    int penalty = Mathf.Max(0, PenaltyNoInteract - interactedCount);
+    float penalty = Mathf.Max(0, PenaltyNoInteract - interactedCount);
 
     // Update player score.
     Playerpoints -= penalty;
