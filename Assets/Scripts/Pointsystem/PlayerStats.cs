@@ -44,7 +44,7 @@ public class PlayerStats : MonoBehaviour
     public float timeThreshold;
 
     [Header("Interest Point Penalty")]
-    public float PenaltyNoInteract = 1f;
+    public float PenaltyNoInteract = 3f;
 
     public float PenaltyNoInteractAmount = 0f;
 
@@ -134,24 +134,26 @@ public class PlayerStats : MonoBehaviour
 
     // Checks whether the player interacted with zero points in the previous scene.
     private void CheckIfZeroInterestPointsInteracted()
-    {
-        if (InteractedPointIDs.Count == 0)
-        {
-            Debug.Log("Player interacted with 0 interest points in scene.");
+{
+    int interactedCount = InteractedPointIDs.Count;
 
-            Playerpoints -= PenaltyNoInteract;
-            //State which checks how many times the player does not interact
-            PenaltyNoInteractAmount++;
-        }
-        else
-        {
-            Debug.Log("Player interacted with " + InteractedPointIDs.Count +
-                      " interest points in the previous scene.");
-        }
+    // Calculate penalty.
+    int penalty = Mathf.Max(0, PenaltyNoInteract - interactedCount);
 
-        // Clear interaction tracking for the next scene.
-        InteractedPointIDs.Clear();
-    }
+    // Update player score.
+    Playerpoints -= penalty;
+
+    // Track cumulative score change from this function.
+    PenaltyNoInteractAmount -= penalty;
+
+    Debug.Log("Player points: " + Playerpoints);
+    Debug.Log("Applied penalty: " + penalty);
+    Debug.Log("Total penalty: " + PenaltyNoInteractAmount);
+    Debug.Log("Interacted interest points: " + interactedCount);
+
+    // Reset interaction tracking for the next scene.
+    InteractedPointIDs.Clear();
+}
 
     void OnSceneLoaded(Scene scene, LoadSceneMode mode)
     {
