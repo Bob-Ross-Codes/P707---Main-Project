@@ -75,6 +75,23 @@ public sealed class IPLayoutController : MonoBehaviour
     [SerializeField, Min(0.1f)]
     private float debugDwellDuration = 10f;
 
+    [Header("Player Score Scaling (reads PlayerStats)")]
+    [Tooltip("ON: Cooker/Studier players see Studier immediately with no timer. Streaker players get a timer scaled by Playerpoints. OFF: always starts as Streaker and uses the fallback duration above.")]
+    public bool usePlayerStats = true;
+
+    [Tooltip("Timer length (seconds) when Playerpoints is at 'Points For Shortest Timer' (barely a Streaker).")]
+    [Min(0.1f)] public float shortestTimerSeconds = 10f;
+
+    [Tooltip("Timer length (seconds) when Playerpoints is at 'Points For Longest Timer' (a very strong Streaker).")]
+    [Min(0.1f)] public float longestTimerSeconds = 20f;
+
+    [Tooltip("Playerpoints value that gives the shortest timer.")]
+    public float pointsForShortestTimer = 0f;
+
+    [Tooltip("Playerpoints value that gives the longest timer.")]
+    public float pointsForLongestTimer = -5f;
+
+    [Header("Runtime Debug UI")]
     [SerializeField]
     private TMP_Text debugTimerLabel;
 
@@ -94,6 +111,7 @@ public sealed class IPLayoutController : MonoBehaviour
     private float debugDwellElapsed;
     private bool debugDwellRunning;
     private bool debugDwellComplete;
+    private float currentDwellDuration = 10f;
     private static readonly AnimationCurve FallbackCurve = AnimationCurve.EaseInOut(0f, 0f, 1f, 1f);
 
     public float TransitionDuration { get { return transitionDuration; } }
@@ -111,7 +129,7 @@ public sealed class IPLayoutController : MonoBehaviour
         if (IsLayoutReady(false))
             ResetLayout();
 
-        ResetDebugDwellTimer();
+        StartForPlayerCategory();
     }
 
     private void OnDisable()
@@ -130,7 +148,7 @@ public sealed class IPLayoutController : MonoBehaviour
             return;
 
         debugDwellElapsed += Time.deltaTime;
-        float duration = Mathf.Max(0.1f, debugDwellDuration);
+        float duration = currentDwellDuration;
         if (debugDwellElapsed >= duration)
         {
             debugDwellElapsed = duration;
@@ -229,7 +247,7 @@ public sealed class IPLayoutController : MonoBehaviour
     public void DebugSelectStudier()
     {
         ShowStudier();
-        debugDwellElapsed = Mathf.Max(0.1f, debugDwellDuration);
+        debugDwellElapsed = currentDwellDuration;
         debugDwellRunning = false;
         debugDwellComplete = true;
         UpdateDebugTimerVisual();
@@ -467,8 +485,49 @@ public sealed class IPLayoutController : MonoBehaviour
         activeTransition = null;
     }
 
+    /// <summary>
+    /// Timer length for the current Playerpoints. 0 points = shortest, -5 points = longest,
+    /// linearly in between (values outside the range are clamped).
+    /// </summary>
+    public float GetDwellDuration()
+    {
+        float fallback = Mathf.Max(0.1f, debugDwellDuration);
+        PlayerStats stats = PlayerStats.Instance;
+        if (!usePlayerStats || stats == null)
+            return fallback;
+
+        float t = Mathf.InverseLerp(pointsForShortestTimer, pointsForLongestTimer, stats.Playerpoints);
+        return Mathf.Max(0.1f, Mathf.Lerp(shortestTimerSeconds, longestTimerSeconds, t));
+    }
+
+    // Decides the starting version from PlayerStats when the IP parent is enabled.
+    private void StartForPlayerCategory()
+    {
+        PlayerStats stats = PlayerStats.Instance;
+        bool isStudier = usePlayerStats && stats != null && stats.Cookercategorization;
+
+        if (isStudier)
+        {
+            // Studier: show the Studier version straight away, no timer.
+            if (IsLayoutReady(true))
+                ApplyStudierLayout();
+
+            currentDwellDuration = GetDwellDuration();
+            debugDwellElapsed = currentDwellDuration;
+            debugDwellRunning = false;
+            debugDwellComplete = true;
+            UpdateDebugTimerVisual();
+            return;
+        }
+
+        // Streaker: Streaker version first, timer length scaled by Playerpoints.
+        ResetDebugDwellTimer();
+    }
+
     private void ResetDebugDwellTimer()
     {
+        // Duration is locked in when the timer starts so it does not change mid-run.
+        currentDwellDuration = GetDwellDuration();
         debugDwellElapsed = 0f;
         debugDwellComplete = false;
         debugDwellRunning = Application.isPlaying && debugDwellTimerEnabled;
@@ -508,7 +567,7 @@ public sealed class IPLayoutController : MonoBehaviour
 
     private void UpdateDebugTimerVisual()
     {
-        float duration = Mathf.Max(0.1f, debugDwellDuration);
+        float duration = currentDwellDuration;
         float progress = Mathf.Clamp01(debugDwellElapsed / duration);
         if (debugTimerFill != null)
             debugTimerFill.fillAmount = progress;
