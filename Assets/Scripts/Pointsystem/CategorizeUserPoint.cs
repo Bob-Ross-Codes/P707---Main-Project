@@ -50,6 +50,9 @@ public class CategorizeUserPoint : MonoBehaviour
         public bool HasInteracted;
         [Tooltip("State Which checks if the player has recieved penalty for the current interestpoint")]
         public bool HasPenalty;
+
+        [Tooltip("Total points gained or lost by this interest point state.")]
+        public float PointsEarnedOrLost;
     }
 
     [Header("Interest Point ID")]
@@ -72,9 +75,6 @@ public class CategorizeUserPoint : MonoBehaviour
     [Tooltip("Points awarded when entering an interest point for the first time.")]
     public float EnterBonus;
 
-    [Tooltip("Points awarded when returning.")]
-    public float ReturnBonus;
-
     [Tooltip("Points lost if the player exits before completing the timer.")]
     public float Penalty;
 
@@ -87,6 +87,30 @@ public class CategorizeUserPoint : MonoBehaviour
     private static HashSet<string> InteractedPointIDs = new HashSet<string>();
 
     private static string TrackedSceneName;
+
+
+    private void OnApplicationQuit()
+    {
+        if (SceneStates == null || SceneNames == null)
+            return;
+
+        int count = Mathf.Min(
+            SceneStates.Length,
+            SceneNames.Length
+        );
+
+        for (int i = 0; i < count; i++)
+        {
+            if (SceneStates[i] == null)
+                continue;
+
+            SaveSystem.SavePointValue(
+                PointID,
+                SceneNames[i],
+                SceneStates[i].PointsEarnedOrLost
+            );
+        }
+    }
 
     private void Start()
     {
@@ -297,6 +321,11 @@ public class CategorizeUserPoint : MonoBehaviour
             return;
 
         playerStats.Playerpoints += amountGain;
+
+        if (CurrentState != null)
+        {
+            CurrentState.PointsEarnedOrLost += amountGain;
+        }
     }
 
     //Regular PointLoss
@@ -306,5 +335,11 @@ public class CategorizeUserPoint : MonoBehaviour
             return;
 
         playerStats.Playerpoints -= amountLose;
+
+        if (CurrentState != null)
+        {
+            CurrentState.PointsEarnedOrLost -= amountLose;
+            //SaveSystem.SaveLeftScene1(CurrentState.PointsEarnedOrLost);
+        }
     }
 }
