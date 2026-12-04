@@ -36491,6 +36491,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Technical Setup remember to turn off
       objectReference: {fileID: 0}
+    - target: {fileID: 5463786405986654989, guid: 41390cf68bb956648830133fee34b73e, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5821329340535720317, guid: 41390cf68bb956648830133fee34b73e, type: 3}
       propertyPath: m_LocalPosition.z
       value: 7.7210016
@@ -51973,7 +51977,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 791323910353375177, guid: 9174a4a6eb1cccc449f3df41f46be20b, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1429326989424839594, guid: 9174a4a6eb1cccc449f3df41f46be20b, type: 3}
       propertyPath: m_Alpha
@@ -52038,6 +52042,10 @@ PrefabInstance:
       propertyPath: m_Texture
       value: 
       objectReference: {fileID: 2800000, guid: 7265b59ca0989425a80e52d09a51743d, type: 3}
+    - target: {fileID: 3195508614055853166, guid: 9174a4a6eb1cccc449f3df41f46be20b, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3423789880162477111, guid: 9174a4a6eb1cccc449f3df41f46be20b, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0.722
