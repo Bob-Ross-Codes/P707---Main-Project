@@ -303,7 +303,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 57, y: -25.7}
+  m_AnchoredPosition: {x: 57, y: -17.6}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &6428735316947601303
@@ -3060,43 +3060,43 @@ MonoBehaviour:
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
   EnterBonus: 1
   Penalty: 3
@@ -5640,6 +5640,7 @@ MonoBehaviour:
   Cookercategorization: 0
   timeThreshold: 0
   PenaltyNoInteract: 3
+  PenaltyNoInteractAmount: 0
   speed: 0
   smoothing: 5
   isLowSpeed: 0
@@ -6205,43 +6206,43 @@ MonoBehaviour:
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
   EnterBonus: 1
   Penalty: 3
@@ -6893,43 +6894,43 @@ MonoBehaviour:
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
   EnterBonus: 1
   Penalty: 3
