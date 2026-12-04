@@ -228,7 +228,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &3504211993237325170
 Transform:
   m_ObjectHideFlags: 0
@@ -262,6 +262,9 @@ MonoBehaviour:
   currentValue: 1
   targetValue: 4000
   duration: 3
+  enableFadeIn: 1
+  counterCanvasGroup: {fileID: 0}
+  fadeInDuration: 0.5
   testBool: 0
 --- !u!1 &6010132823165005951
 GameObject:

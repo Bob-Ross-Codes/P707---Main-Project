@@ -1,333 +1,356 @@
+
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections.Generic;
 
 public class CategorizeUserPoint : MonoBehaviour
 {
-    // This class stores all the variables that belong to ONE specific scene.
     [System.Serializable]
     public class ScenePointState
     {
-        [Header("Scene State")]
+        [Header("Timer Settings Within InterestPoint")]
 
-        // The current score multiplier for this element, Starts at 0.5 and can increase up to 2.0.
-        public float ScoreMult;
+        [Tooltip("How many seconds the player must stay inside the current interestpoint to recieve point bonus.")]
+        public float InterestPoint_TimeAmount;
 
-        // The revisit timer for THIS scene in this element.
-        public float timer;
+        [Tooltip("The timer itself, counting while within interestpoint, working with InterestPoint_TimeAmount. Counting Up")]
+        public float TimeAmount_Timer;
 
-        // Has the player already received the revisit bonus?
-        public bool HasReceivedRevisitBonus = false;
+        [Tooltip("State Which checks if the player within the interestpoint were able to finish/go over the threshold")]
+        public bool TimerCompleted;
 
-        // Has the player already visited the Interestpoint?
-        public bool HasVisited = false;
+        [Tooltip("State Which checks if the player has recieved the CompletionBonus for the current interestpoint (AKA. read all and stayed thorugh the whole TimeAmount)")]
+        public bool HasReadAndRecievedPoints;
 
-        // Is this scene currently in cooldown?
-        public bool Cooldown;
+        [Header("Cooldown Settings")]
 
-        [Header("Private Runtime Values")]
+        [Tooltip("How many seconds needs to pass before the player can receive the re-enter bonus.")]
+        public float ReEnterTimer;
 
-        // Used to make sure the multiplier is only reset
-        // once when entering an interest point.
-        public bool Scoremultreset;
+        [Tooltip("The timer itself, counting while outside interestpoint, working with ReEnterTimer. Counting Up")]
+        public float ReEnterTimerCurrent;
 
-        // Can be used to track whether the multiplier is running.
-        public bool ScoreMultIsRunning;
+        [Tooltip("Points awarded when entering after the timer has finished")]
+        public float ReEnterBonus;
 
-        // Determines whether the revisit timer is currently counting.
-        public bool timerRunning;
+        [Tooltip("State Checking if the Bonus is ready, so next time it enters the player gets points")]
+        public bool ReEnterBonusReady;
 
-        // Tracks how long the player has been inside the
-        // interest point before the multiplier increases.
-        public float DwellTimer;
+        [Tooltip("State Checking if player has recieved CooldownBonus")]
+        public bool ReEnterBonusRecieved;
 
-        // Is the player currently inside the interest point?
-        public bool IsInside;
+        [Header("Runtime State")]
+
+        [Tooltip("State Which checks if the player has left the current Interestpoint")]
+        public bool HasExitedInterestPoint;
+
+        [Tooltip("State Which checks if the player is inside the current Interestpoint")]
+        public bool IsInsideInterestPoint;
+        [Tooltip("State Which checks if the player has interacted with the current Interestpoint")]
+        public bool HasInteracted;
+        [Tooltip("State Which checks if the player has recieved penalty for the current interestpoint")]
+        public bool HasRecievedPenalty;
+
+        [Tooltip("Total points gained or lost by this interest point state.")]
+        public float PointsEarnedOrLost;
     }
+
+    [Header("Interest Point ID")]
+
+    [Tooltip("Unique ID for this interest point. Use the same ID for this point in different scenes.")]
+    public string PointID;
 
     [Header("Scene Setup")]
 
-    // Names of the scenes that this script should recognize.
     public string[] SceneNames;
 
-    // Stores one ScenePointState for every scene.
     public ScenePointState[] SceneStates;
 
-    // A reference to the state belonging to the scene we are CURRENTLY inside.
     private ScenePointState CurrentState;
 
-    // Stores the index of the scene we are currently using.
     private int CurrentSceneIndex = -1;
 
-    [Header("Dwelltime point count")]
+    [Header("Points")]
 
-    //Reset Float when EXIT Interestpoint
-    public float OverallMultBeginning;
-
-    // How often/speed the multiplier increases.( 1 = 0.01)
-    [Tooltip("How often/speed the multiplier increases.( 1 = 0.01)")]
-    public float ScoreMultTimerLoop = 1f;
-
-    // If the multiplier is equal to or below this value when the player exits, a penalty is applied.
-    [Tooltip("If the multiplier is equal to or below this value when the player exits, a penalty is applied")]
-    public float ScoreLowPenaltyThreshold;
-
-    // How many points the player loses if the multiplier is below the penalty threshold when exiting.
-    [Tooltip("How many points the player loses if the multiplier is below the penalty threshold when exiting")]
-    public float Penalty;
-
-    [Tooltip("How many points the player gains when entering an InterestPoint. ALSO how many point they lose in the beginning * 3")]
-    // How many points the player gains when entering an InterestPoint
+    [Tooltip("Points awarded when entering an interest point for the first time.")]
     public float EnterBonus;
 
-    [Header("Revisit Bonus")]
-    // A separate public timer variable.
-    // (This timer is not the same as the timer stored inside ScenePointState)
-    public float timer;
-    [Tooltip("How many points the player gains when reentering a previous visited InterestPoint")]
-    public float RevisitPoints;
+    [Tooltip("Points lost if the player exits before completing the timer.")]
+    public float Penalty;
 
-    [Tooltip("How long the revisit timer should count before finishing")]
-    // How long the revisit timer should count before finishing.
-    public int TimerReturn = 30;
-
-    [Header("Test Values")]
-    public bool Test;
+    [Tooltip("Points gained when the timer is completed.")]
+    public float CompletionBonus;
 
     private PlayerStats playerStats;
 
+    // Shared interaction tracking across all instances.
+    private static HashSet<string> InteractedPointIDs = new HashSet<string>();
+
+    private static string TrackedSceneName;
+
+
+    private void OnApplicationQuit()
+    {
+        if (SceneStates == null || SceneNames == null)
+            return;
+
+        int count = Mathf.Min(
+            SceneStates.Length,
+            SceneNames.Length
+        );
+
+        for (int i = 0; i < count; i++)
+        {
+            if (SceneStates[i] == null)
+                continue;
+
+            SaveSystem.SavePointValue(
+                PointID,
+                SceneNames[i],
+                SceneStates[i].PointsEarnedOrLost,
+
+                SceneStates[i].HasReadAndRecievedPoints,
+                SceneStates[i].ReEnterBonusRecieved,
+                SceneStates[i].HasInteracted,
+                SceneStates[i].HasRecievedPenalty
+            );
+        }
+    }
+
     private void Start()
     {
+        //Find playerstats for safety and Update scenestate to begin with
         playerStats = FindFirstObjectByType<PlayerStats>();
 
-        // Find out which scene we are currently in.
         UpdateSceneState();
-        FirstTimeSceneEnter();
     }
 
     private void Update()
     {
-        // Check which scene we are currently in.
+        //Update Scenestate (otherwise return
         UpdateSceneState();
 
-        // Check if scene is real
         if (CurrentState == null)
             return;
 
-        if (CurrentState.timerRunning)
+        // COOLDOWN TIMER
+        // Only counts after the player has exited the interest point.
+        //Starts if the player has left interestpoint, not inside and cooldown NOT is ready
+        if (CurrentState.HasExitedInterestPoint && !CurrentState.IsInsideInterestPoint && !CurrentState.ReEnterBonusReady)
         {
-            // Increase time
-            CurrentState.timer += Time.deltaTime;
+            CurrentState.ReEnterTimerCurrent += Time.deltaTime;
 
-            if (CurrentState.timer >= TimerReturn)
+            if (CurrentState.ReEnterTimerCurrent >= CurrentState.ReEnterTimer)
             {
-                // Make sure the timer doesn't go above max time
-                CurrentState.timer = TimerReturn;
+                CurrentState.ReEnterTimerCurrent = CurrentState.ReEnterTimer;
 
-                // Stop the timer.
-                CurrentState.timerRunning = false;
-
-                // Mark this scene/trigger as being in cooldown.
-                CurrentState.Cooldown = true;
+                CurrentState.ReEnterBonusReady = true;
             }
         }
 
-        // Only run the dwell timer if the player is currently inside the interest point.
-        if (CurrentState.IsInside)
-        {
-            UpdateDwellTimer();
-        }
+        // Stop here if the player is outside.
+        if (!CurrentState.IsInsideInterestPoint)
+            return;
 
+        // DWELL TIMER
+        // Counts while the player is inside.
+        if (!CurrentState.TimerCompleted)
+        {
+            CurrentState.TimeAmount_Timer += Time.deltaTime;
+
+            if (CurrentState.TimeAmount_Timer >= CurrentState.InterestPoint_TimeAmount)
+            {
+                CurrentState.TimeAmount_Timer = CurrentState.InterestPoint_TimeAmount;
+
+                CurrentState.TimerCompleted = true;
+
+                // Award completion bonus only once per state.
+                if (!CurrentState.HasReadAndRecievedPoints)
+                {
+                    CurrentState.HasReadAndRecievedPoints = true;
+
+                    if (CurrentState.HasRecievedPenalty == true)
+                    {
+                        //If person has read but recieved penalty beforehand nullify the penalty loss
+                        GainPoints(Penalty);
+                    }
+
+                    GainPoints(CompletionBonus);
+                }
+            }
+        }
     }
 
-    //Find current scene
+    //Scenestate. Updates all the time to call which scene is active and change the scipts path
     private void UpdateSceneState()
     {
-        // Get the name of the scene currently loaded in Unity.
         string sceneName = SceneManager.GetActiveScene().name;
 
-        // Scene check
+        if (TrackedSceneName != sceneName)
+        {
+            TrackedSceneName = sceneName;
+        }
+
         int sceneIndex = -1;
 
-        // Go through all scene names in array
         for (int i = 0; i < SceneNames.Length; i++)
         {
-            // Compare the current scene name with the scene names in our array.
             if (SceneNames[i] == sceneName)
             {
-                // Match found then Store the index of the matching scene.
                 sceneIndex = i;
                 break;
             }
         }
 
-        // If the scene isn't in our SceneNames array,no state  
         if (sceneIndex == -1)
         {
-            // Clear the current state.
             CurrentState = null;
-
-            // Stop the function here.
+            CurrentSceneIndex = -1;
             return;
         }
 
-        // Statecheck
         if (sceneIndex == CurrentSceneIndex)
             return;
 
-        // Switch CurrentState to the state belonging to the new scene in array.
+        if (SceneStates == null || sceneIndex >= SceneStates.Length)
+        {
+            Debug.LogError("SceneStates is missing an entry for " + sceneName);
+
+            CurrentState = null;
+            CurrentSceneIndex = -1;
+            return;
+        }
+
         CurrentState = SceneStates[sceneIndex];
 
-        // Store the index of the new active scene.
         CurrentSceneIndex = sceneIndex;
-
-
-        // Switch CurrentState to the state belonging to the new scene in array.
-        CurrentState = SceneStates[sceneIndex];
-
-        // Print a message of what state
-        Debug.Log(gameObject.name + " is now using state for scene: " + sceneName);
     }
 
-    //Function first time a scene is entered minus playerpoints from the Enterbonus Minus the amount of states in each scene (3)
-    public void FirstTimeSceneEnter()
-    {
-        playerStats.Playerpoints -= EnterBonus;
-    }
-
-    //On exit
-    public void RevisitBonus()
-    {
-        // No valid scene state, no timer
-        if (CurrentState == null)
-            return;
-
-        // Reset the timer to 0
-        CurrentState.timer = 0f;
-
-        // Start the timer.
-        CurrentState.timerRunning = true;
-
-        // Remove the cooldown state.
-        CurrentState.Cooldown = false;
-    }
-
-    // On Exit.
-    public void Cooldownperiod()
-    {
-        float Scoremulpoint;
-
-        // No valid scene state, then stop the function.
-        if (CurrentState == null)
-            return;
-
-        // Reset multiplier
-        CurrentState.Scoremultreset = false;
-
-        // Stop the multiplier-running flag.
-        CurrentState.ScoreMultIsRunning = false;
-
-        // Player is no longer inside
-        CurrentState.IsInside = false;
-
-        // Reset dwell timer
-        CurrentState.DwellTimer = 0f;
-
-        // Apply multiplier before resetting it
-        if (CurrentState.ScoreMult <= ScoreLowPenaltyThreshold)
-        {
-            // Apply multiplier to reduce player points
-            playerStats.Playerpoints *= CurrentState.ScoreMult;
-
-            // Apply additional global penalty
-            LosePoints(Penalty);
-        }
-        else
-        {
-            // Calculate bonus relative to the baseline of 1
-            Scoremulpoint = playerStats.Playerpoints * (CurrentState.ScoreMult - 1f);
-
-            // Add bonus points
-            playerStats.Playerpoints += Scoremulpoint;
-        }
-
-        // Round points to nearest whole number (to avoid small numbers from 1 to -1
-        playerStats.Playerpoints = Mathf.Round(playerStats.Playerpoints);
-
-        // Reset multiplier AFTER calculations
-        CurrentState.ScoreMult = OverallMultBeginning;
-    }
-
-
-    //On player enter
+    // Called when the player enters the collider.
     public void WithinInterestPoint()
     {
-        // If no scene state exists, stop.
         if (CurrentState == null)
             return;
 
-        if (CurrentState.HasVisited == false)
-        {
-            GainPoints(EnterBonus);
-            CurrentState.HasVisited = true;
-        }
-        
-        // Mark that the player is currently inside the interest point.
-        CurrentState.IsInside = true;
-
-        if (!CurrentState.Scoremultreset)
-        {
-            // Set the multiplier back to its starting value.
-            CurrentState.ScoreMult = OverallMultBeginning;
-
-            // Mark that the multiplier has now been reset.
-            CurrentState.Scoremultreset = true;
-
-            // Reset the dwell timer.
-            CurrentState.DwellTimer = 0f;
-        }
-
-        //If the cooldown has expired and they revisit gain points
-        if (CurrentState.Cooldown == true && CurrentState.HasReceivedRevisitBonus == false)
-        {
-            GainPoints(RevisitPoints);
-            CurrentState.HasReceivedRevisitBonus = true;
-        }
-    }
-
-    private void UpdateDwellTimer()
-    {
-        //Stop scoremultiplier at 2 if reached
-        if (CurrentState.ScoreMult >= 2.0f)
+        if (CurrentState.IsInsideInterestPoint)
             return;
 
-        // Count up
-        CurrentState.DwellTimer += Time.deltaTime;
-        if (CurrentState.DwellTimer >= ScoreMultTimerLoop)
+        CurrentState.IsInsideInterestPoint = true;
+
+        // Stop cooldown until the player exits again.
+        CurrentState.HasExitedInterestPoint = false;
+
+        // COOLDOWN BONUS
+        //Checks if timer has reached and gives a one time point bonus
+        if (CurrentState.ReEnterBonusReady)
         {
+            if(!CurrentState.ReEnterBonusRecieved)
+            {
+                GainPoints(CurrentState.ReEnterBonus);
+                CurrentState.ReEnterBonusRecieved = true;
+            }
+            
+            CurrentState.ReEnterBonusReady = false;
+            CurrentState.ReEnterTimerCurrent = 0f;
+        }
 
-            // This starts counting towards the next increase.
-            CurrentState.DwellTimer = 0f;
+        // FIRST INTERACTION BONUS
+        if (!CurrentState.HasInteracted)
+        {
+            if (PlayerStats.Instance != null)
+            {
+                PlayerStats.Instance.RegisterInterestPointInteraction(PointID);
+            }
 
-            // Increase the multiplier by 0.01.
-            CurrentState.ScoreMult += 0.01f;
+            CurrentState.HasInteracted = true;
 
-            // Make sure the multiplier never exceeds 2.0.
-            CurrentState.ScoreMult = Mathf.Min(
-                CurrentState.ScoreMult,
-                2.0f
-            );
+            GainPoints(EnterBonus);
+
+            InteractedPointIDs.Add(PointID);
+
+            CurrentState.TimeAmount_Timer = 0f;
+            CurrentState.TimerCompleted = false;
         }
     }
 
-    //Gain x amount of points
-    public void GainPoints(float amountGain)
+    // Called when the player exits the collider.
+    public void Cooldownperiod()
     {
-        playerStats.Playerpoints += amountGain;
+        if (CurrentState == null)
+            return;
+
+        if (!CurrentState.IsInsideInterestPoint)
+            return;
+
+        CurrentState.IsInsideInterestPoint = false;
+
+        // Start the cooldown timer on exit.
+        CurrentState.ReEnterTimerCurrent = 0f;
+        CurrentState.ReEnterBonusReady = false;
+
+        // Apply penalty if the dwell timer was not completed.
+        if (!CurrentState.TimerCompleted && !CurrentState.HasReadAndRecievedPoints)
+        {
+            if (!CurrentState.HasRecievedPenalty)
+            {
+                LosePoints(Penalty);
+                CurrentState.HasRecievedPenalty = true;
+            }
+        }
+
+        // Reset timer.
+        CurrentState.TimeAmount_Timer = 0f;
+        CurrentState.TimerCompleted = false;
+
+        // Round the final score to the nearest 0.5.
+        if (playerStats != null)
+        {
+            playerStats.Playerpoints =
+                Mathf.Round(playerStats.Playerpoints * 2f) / 2f;
+        }
+
+        CurrentState.IsInsideInterestPoint = false;
+
+        // Player has now actually exited.
+        CurrentState.HasExitedInterestPoint = true;
+
+        // Start cooldown timer from zero.
+        CurrentState.ReEnterTimerCurrent = 0f;
+        CurrentState.ReEnterBonusReady = false;
     }
 
-    //Lose x amount of points
+    // Returns the number of unique interest points interacted with. Used to figure out if a penalty should be recived for interacting with no points
+    public int GetInteractedPointCount()
+    {
+        return InteractedPointIDs.Count;
+    }
+
+    //Regular PointGain
+    public void GainPoints(float amountGain)
+    {
+        if (playerStats == null)
+            return;
+
+        playerStats.Playerpoints += amountGain;
+
+        if (CurrentState != null)
+        {
+            CurrentState.PointsEarnedOrLost += amountGain;
+        }
+    }
+
+    //Regular PointLoss
     public void LosePoints(float amountLose)
     {
+        if (playerStats == null)
+            return;
+
         playerStats.Playerpoints -= amountLose;
+
+        if (CurrentState != null)
+        {
+            CurrentState.PointsEarnedOrLost -= amountLose;
+            //SaveSystem.SaveLeftScene1(CurrentState.PointsEarnedOrLost);
+        }
     }
 }
