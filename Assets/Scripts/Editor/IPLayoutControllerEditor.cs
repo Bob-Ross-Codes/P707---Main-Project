@@ -9,6 +9,11 @@ public sealed class IPLayoutControllerEditor : Editor
     private SerializedProperty elementsProperty;
     private SerializedProperty debugTimerEnabledProperty;
     private SerializedProperty debugDwellDurationProperty;
+    private SerializedProperty usePlayerStatsProperty;
+    private SerializedProperty shortestTimerProperty;
+    private SerializedProperty longestTimerProperty;
+    private SerializedProperty pointsShortestProperty;
+    private SerializedProperty pointsLongestProperty;
     private SerializedProperty debugTimerLabelProperty;
     private SerializedProperty debugTimerFillProperty;
     private SerializedProperty debugStreakerButtonProperty;
@@ -29,6 +34,11 @@ public sealed class IPLayoutControllerEditor : Editor
         elementsProperty = serializedObject.FindProperty("elements");
         debugTimerEnabledProperty = serializedObject.FindProperty("debugDwellTimerEnabled");
         debugDwellDurationProperty = serializedObject.FindProperty("debugDwellDuration");
+        usePlayerStatsProperty = serializedObject.FindProperty("usePlayerStats");
+        shortestTimerProperty = serializedObject.FindProperty("shortestTimerSeconds");
+        longestTimerProperty = serializedObject.FindProperty("longestTimerSeconds");
+        pointsShortestProperty = serializedObject.FindProperty("pointsForShortestTimer");
+        pointsLongestProperty = serializedObject.FindProperty("pointsForLongestTimer");
         debugTimerLabelProperty = serializedObject.FindProperty("debugTimerLabel");
         debugTimerFillProperty = serializedObject.FindProperty("debugTimerFill");
         debugStreakerButtonProperty = serializedObject.FindProperty("debugStreakerButton");
@@ -72,11 +82,27 @@ public sealed class IPLayoutControllerEditor : Editor
 
     private void DrawRuntimeDebugControls()
     {
+        EditorGUILayout.LabelField("Player Score Scaling", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(usePlayerStatsProperty, new GUIContent("Use PlayerStats"));
+        using (new EditorGUI.DisabledScope(!usePlayerStatsProperty.boolValue))
+        {
+            EditorGUILayout.PropertyField(pointsShortestProperty, new GUIContent("Points For Shortest Timer"));
+            EditorGUILayout.PropertyField(shortestTimerProperty, new GUIContent("Shortest Timer (seconds)"));
+            EditorGUILayout.PropertyField(pointsLongestProperty, new GUIContent("Points For Longest Timer"));
+            EditorGUILayout.PropertyField(longestTimerProperty, new GUIContent("Longest Timer (seconds)"));
+        }
+
+        EditorGUILayout.HelpBox(
+            "Streaker (Lookercategorization): starts as Streaker and the timer length is scaled by Playerpoints. " +
+            "Studier (Cookercategorization): shows Studier immediately, no timer.",
+            MessageType.Info);
+        EditorGUILayout.Space(6f);
+
         EditorGUILayout.LabelField("Runtime Debug Controls", EditorStyles.boldLabel);
         EditorGUILayout.PropertyField(debugTimerEnabledProperty, new GUIContent("Enable Dwell Timer"));
         using (new EditorGUI.DisabledScope(!debugTimerEnabledProperty.boolValue))
         {
-            EditorGUILayout.PropertyField(debugDwellDurationProperty, new GUIContent("Studier after (seconds)"));
+            EditorGUILayout.PropertyField(debugDwellDurationProperty, new GUIContent("Fallback timer (seconds)"));
             EditorGUILayout.PropertyField(debugTimerLabelProperty, new GUIContent("Timer label"));
             EditorGUILayout.PropertyField(debugTimerFillProperty, new GUIContent("Timer fill"));
             EditorGUILayout.PropertyField(debugStreakerButtonProperty, new GUIContent("Streaker test button"));
