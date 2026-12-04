@@ -46,6 +46,8 @@ public class PlayerStats : MonoBehaviour
     [Header("Interest Point Penalty")]
     public float PenaltyNoInteract = 1f;
 
+    public float PenaltyNoInteractAmount = 0f;
+
     // Tracks unique interest points interacted with in the current scene.
     private HashSet<string> InteractedPointIDs = new HashSet<string>();
 
@@ -82,6 +84,7 @@ public class PlayerStats : MonoBehaviour
             SaveSystem.SaveStat3(Playerpoints);
         }
         // ENABLE TO CREATE SAVEFILE!!!!*****************************************************************************************************************************************************************************************************************************************************************************************************
+        SaveSystem.SaveNoInteractionAmount(PenaltyNoInteractAmount);
         //SaveSystem.SaveAsNewFile();
     }
 
@@ -137,6 +140,8 @@ public class PlayerStats : MonoBehaviour
             Debug.Log("Player interacted with 0 interest points in scene.");
 
             Playerpoints -= PenaltyNoInteract;
+            //State which checks how many times the player does not interact
+            PenaltyNoInteractAmount++;
         }
         else
         {
