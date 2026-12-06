@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "1140525051",
+    "Type": "Event",
+    "GUID": "{7BB065A7-94A9-4153-BF62-DA8ED95CC62C}",
+    "Language": "SFX",
+    "Hash": "{F87934C9-6DA0-95EB-3741-56344451AD22}",
+    "ObjectPath": "Play_Seagull",
+    "ShortName": "Play_Seagull",
+    "Path": "Event/Play_Seagull.bnk",
+    "Media": [
+     {
+      "Id": "242617865",
+      "Language": "SFX",
+      "Streaming": "true",
+      "Location": "Loose",
+      "ShortName": "Animals\\IP sound 4000 Seagull TV.wav",
+      "Path": "Media/242617865.wem",
+      "CachePath": "97/{971A38EF-4550-F5A8-DD2C-26B620F60569}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "1140525051",
+      "Name": "Play_Seagull",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_Seagull",
+      "GUID": "{7BB065A7-94A9-4153-BF62-DA8ED95CC62C}",
+      "DurationType": "OneShot",
+      "DurationMin": "21.190178",
+      "DurationMax": "21.190178",
+      "MediaRefs": [
+       {
+        "Id": "242617865"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{89F66BA9-A5B0-EACA-7A53-11155F75B6AD}"
+ }
+}
