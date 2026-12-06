@@ -6,6 +6,13 @@ using System.Collections.Generic;
 [System.Serializable]
 public class PointValueData
 {
+    //States
+    public bool HasReadAndRecievedPoints;
+    public bool ReEnterBonusRecieved;
+    public bool HasInteracted;
+    public bool HasRecievedPenalty;
+    
+    //Points
     public string PointID;
     public string SceneName;
     public float PointsEarnedOrLost;
@@ -18,6 +25,9 @@ public class SaveData
     public float Scene_1_Score;
     public float Scene_2_Score;
     public float Scene_3_Score;
+    
+    //Penalty amount (from leaving a scene with NO interactions
+    public float PenaltyNoInteractAmount;
 
     // Individual interest point values
     public List<PointValueData> PointValues =
@@ -67,9 +77,13 @@ public static class SaveSystem
 
     // SAVE INDIVIDUAL INTEREST POINT VALUE
     public static void SavePointValue(
-        string pointID,
-        string sceneName,
-        float points)
+     string pointID,
+     string sceneName,
+     float points,
+     bool hasReadAndReceivedPoints,
+     bool reEnterBonusReceived,
+     bool hasInteracted,
+     bool hasReceivedPenalty)
     {
         if (string.IsNullOrEmpty(pointID))
         {
@@ -87,8 +101,20 @@ public static class SaveSystem
 
         if (existing != null)
         {
-            // Update existing value.
+            // Update the existing values.
             existing.PointsEarnedOrLost = points;
+
+            existing.HasReadAndRecievedPoints =
+                hasReadAndReceivedPoints;
+
+            existing.ReEnterBonusRecieved =
+                reEnterBonusReceived;
+
+            existing.HasInteracted =
+                hasInteracted;
+
+            existing.HasRecievedPenalty =
+                hasReceivedPenalty;
         }
         else
         {
@@ -97,7 +123,20 @@ public static class SaveSystem
 
             newEntry.PointID = pointID;
             newEntry.SceneName = sceneName;
+
             newEntry.PointsEarnedOrLost = points;
+
+            newEntry.HasReadAndRecievedPoints =
+                hasReadAndReceivedPoints;
+
+            newEntry.ReEnterBonusRecieved =
+                reEnterBonusReceived;
+
+            newEntry.HasInteracted =
+                hasInteracted;
+
+            newEntry.HasRecievedPenalty =
+                hasReceivedPenalty;
 
             data.PointValues.Add(newEntry);
         }
@@ -107,7 +146,11 @@ public static class SaveSystem
         Debug.Log(
             "Saved point: " + pointID +
             " | Scene: " + sceneName +
-            " | Value: " + points
+            " | Value: " + points +
+            " | Read: " + hasReadAndReceivedPoints +
+            " | ReEnterBonus: " + reEnterBonusReceived +
+            " | Interacted: " + hasInteracted +
+            " | Penalty: " + hasReceivedPenalty
         );
     }
 
@@ -137,6 +180,7 @@ public static class SaveSystem
         data.Scene_1_Score = 0;
         data.Scene_2_Score = 0;
         data.Scene_3_Score = 0;
+        data.PenaltyNoInteractAmount = 0;
 
         // Clear all individual point values.
         data.PointValues.Clear();
@@ -165,6 +209,13 @@ public static class SaveSystem
     {
         SaveData data = Load();
         data.Scene_3_Score = value;
+        SaveAll(data);
+    }
+
+    public static void SaveNoInteractionAmount(float value)
+    {
+        SaveData data = Load();
+        data.PenaltyNoInteractAmount = value;
         SaveAll(data);
     }
 

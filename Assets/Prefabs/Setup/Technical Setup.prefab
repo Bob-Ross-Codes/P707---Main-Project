@@ -261,7 +261,7 @@ Transform:
   m_GameObject: {fileID: 663267267869834719}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.8899999, y: -0.98, z: -2.5310004}
+  m_LocalPosition: {x: -3.8899999, y: -1.2, z: -2.5310004}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -269,6 +269,81 @@ Transform:
   - {fileID: 5821329340535720317}
   m_Father: {fileID: 8082033071064355421}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &883837661089666064
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 112711385618730749}
+  - component: {fileID: 6428735316947601303}
+  - component: {fileID: 4308359231069256134}
+  m_Layer: 5
+  m_Name: Realife overlay
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &112711385618730749
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883837661089666064}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1.3531362, y: 1.432024, z: 1.3531362}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 4980519221445086401}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 57, y: -17.6}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!222 &6428735316947601303
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883837661089666064}
+  m_CullTransparentMesh: 1
+--- !u!114 &4308359231069256134
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 883837661089666064}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 21300000, guid: 128d834bb30e66a42858753f9ad10328, type: 3}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
 --- !u!1 &956614220252273578
 GameObject:
   m_ObjectHideFlags: 0
@@ -895,7 +970,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &755067889630246270
 RectTransform:
   m_ObjectHideFlags: 0
@@ -912,7 +987,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 19.618164, y: 123.8}
+  m_AnchoredPosition: {x: 19.618164, y: 147.2}
   m_SizeDelta: {x: 1520, y: 789.09094}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1068115591100729987
@@ -1154,6 +1229,7 @@ GameObject:
   - component: {fileID: 1794786108954642027}
   - component: {fileID: 7239814953883052932}
   - component: {fileID: 9192771204056102515}
+  - component: {fileID: 8635111320563937468}
   m_Layer: 0
   m_Name: HeadcoupledPerspective
   m_TagString: Untagged
@@ -1170,7 +1246,7 @@ Transform:
   m_GameObject: {fileID: 6489883830880478559}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 7.1559997, y: 0.98899996, z: 7.7210007}
+  m_LocalPosition: {x: 7.1559997, y: 1.209, z: 7.7210007}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1220,8 +1296,8 @@ Camera:
   m_TargetTexture: {fileID: 0}
   m_TargetDisplay: 0
   m_TargetEye: 3
-  m_HDR: 1
-  m_AllowMSAA: 1
+  m_HDR: 0
+  m_AllowMSAA: 0
   m_AllowDynamicResolution: 0
   m_ForceIntoRT: 0
   m_OcclusionCulling: 1
@@ -1294,6 +1370,145 @@ MonoBehaviour:
     m_VarianceClampScale: 0.9
     m_ContrastAdaptiveSharpening: 0
   m_Version: 2
+--- !u!114 &8635111320563937468
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6489883830880478559}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 23c1ce4fb46143f46bc5cb5224c934f6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.HighDefinition.Runtime::UnityEngine.Rendering.HighDefinition.HDAdditionalCameraData
+  m_Version: 9
+  m_ObsoleteRenderingPath: 0
+  m_ObsoleteFrameSettings:
+    overrides: 0
+    enableShadow: 0
+    enableContactShadows: 0
+    enableShadowMask: 0
+    enableSSR: 0
+    enableSSAO: 0
+    enableSubsurfaceScattering: 0
+    enableTransmission: 0
+    enableAtmosphericScattering: 0
+    enableVolumetrics: 0
+    enableReprojectionForVolumetrics: 0
+    enableLightLayers: 0
+    enableExposureControl: 1
+    diffuseGlobalDimmer: 0
+    specularGlobalDimmer: 0
+    shaderLitMode: 0
+    enableDepthPrepassWithDeferredRendering: 0
+    enableTransparentPrepass: 0
+    enableMotionVectors: 0
+    enableObjectMotionVectors: 0
+    enableDecals: 0
+    enableRoughRefraction: 0
+    enableTransparentPostpass: 0
+    enableDistortion: 0
+    enablePostprocess: 0
+    enableOpaqueObjects: 0
+    enableTransparentObjects: 0
+    enableRealtimePlanarReflection: 0
+    enableMSAA: 0
+    enableAsyncCompute: 0
+    runLightListAsync: 0
+    runSSRAsync: 0
+    runSSAOAsync: 0
+    runContactShadowsAsync: 0
+    runVolumeVoxelizationAsync: 0
+    lightLoopSettings:
+      overrides: 0
+      enableDeferredTileAndCluster: 0
+      enableComputeLightEvaluation: 0
+      enableComputeLightVariants: 0
+      enableComputeMaterialVariants: 0
+      enableFptlForForwardOpaque: 0
+      enableBigTilePrepass: 0
+      isFptlEnabled: 0
+  clearColorMode: 0
+  backgroundColorHDR: {r: 0.025, g: 0.07, b: 0.19, a: 0}
+  clearDepth: 1
+  volumeLayerMask:
+    serializedVersion: 2
+    m_Bits: 1
+  volumeAnchorOverride: {fileID: 0}
+  antialiasing: 0
+  SMAAQuality: 2
+  dithering: 0
+  stopNaNs: 0
+  taaSharpenStrength: 0.5
+  TAAQuality: 1
+  taaSharpenMode: 0
+  taaRingingReduction: 0
+  taaHistorySharpening: 0.35
+  taaAntiFlicker: 0.5
+  taaMotionVectorRejection: 0
+  taaAntiHistoryRinging: 0
+  taaBaseBlendFactor: 0.875
+  taaJitterScale: 1
+  physicalParameters:
+    m_Iso: 200
+    m_ShutterSpeed: 0.005
+    m_Aperture: 16
+    m_FocusDistance: 10
+    m_BladeCount: 5
+    m_Curvature: {x: 2, y: 11}
+    m_BarrelClipping: 0.25
+    m_Anamorphism: 0
+  flipYMode: 0
+  xrRendering: 1
+  fullscreenPassthrough: 0
+  allowDynamicResolution: 0
+  customRenderingSettings: 0
+  invertFaceCulling: 0
+  probeLayerMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  hasPersistentHistory: 0
+  screenSizeOverride: {x: 0, y: 0, z: 0, w: 0}
+  screenCoordScaleBias: {x: 0, y: 0, z: 0, w: 0}
+  allowDeepLearningSuperSampling: 1
+  deepLearningSuperSamplingUseCustomQualitySettings: 0
+  deepLearningSuperSamplingQuality: 0
+  deepLearningSuperSamplingUseCustomAttributes: 0
+  deepLearningSuperSamplingUseOptimalSettings: 1
+  deepLearningSuperSamplingSharpening: 0
+  allowFidelityFX2SuperResolution: 1
+  fidelityFX2SuperResolutionUseCustomQualitySettings: 0
+  fidelityFX2SuperResolutionQuality: 0
+  fidelityFX2SuperResolutionUseCustomAttributes: 0
+  fidelityFX2SuperResolutionUseOptimalSettings: 1
+  fidelityFX2SuperResolutionEnableSharpening: 0
+  fidelityFX2SuperResolutionSharpening: 0
+  fsrOverrideSharpness: 0
+  fsrSharpness: 0.92
+  exposureTarget: {fileID: 0}
+  materialMipBias: 0
+  m_RenderingPathCustomFrameSettings:
+    bitDatas:
+      data1: 5770166122053581
+      data2: 12934340311651418136
+    lodBias: 1
+    lodBiasMode: 0
+    lodBiasQualityLevel: 0
+    maximumLODLevel: 0
+    maximumLODLevelMode: 0
+    maximumLODLevelQualityLevel: 0
+    sssQualityMode: 0
+    sssQualityLevel: 0
+    sssCustomSampleBudget: 20
+    sssCustomDownsampleSteps: 0
+    msaaMode: 1
+    materialQuality: 0
+  renderingPathCustomFrameSettingsOverrideMask:
+    mask:
+      data1: 0
+      data2: 0
+  defaultFrameSettings: 0
 --- !u!1 &6702231819854303930
 GameObject:
   m_ObjectHideFlags: 0
@@ -2985,41 +3200,44 @@ MonoBehaviour:
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
+    PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
+    PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
+    PointsEarnedOrLost: 0
   EnterBonus: 1
   Penalty: 3
   CompletionBonus: 2
@@ -5562,6 +5780,7 @@ MonoBehaviour:
   Cookercategorization: 0
   timeThreshold: 0
   PenaltyNoInteract: 3
+  PenaltyNoInteractAmount: 0
   speed: 0
   smoothing: 5
   isLowSpeed: 0
@@ -6127,41 +6346,44 @@ MonoBehaviour:
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
+    PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
+    PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
+    PointsEarnedOrLost: 0
   EnterBonus: 1
   Penalty: 3
   CompletionBonus: 2
@@ -6812,41 +7034,44 @@ MonoBehaviour:
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
+    PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
+    PointsEarnedOrLost: 0
   - InterestPoint_TimeAmount: 30
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    CooldownTimer: 20
-    CooldownTimerCurrent: 0
-    CooldownBonus: 2
-    CooldownReady: 0
-    CoolDownBonusRecieved: 0
+    ReEnterTimer: 0
+    ReEnterTimerCurrent: 0
+    ReEnterBonus: 0
+    ReEnterBonusReady: 0
+    ReEnterBonusRecieved: 0
     HasExitedInterestPoint: 0
     IsInsideInterestPoint: 0
     HasInteracted: 0
-    HasPenalty: 0
+    HasRecievedPenalty: 0
+    PointsEarnedOrLost: 0
   EnterBonus: 1
   Penalty: 3
   CompletionBonus: 2
@@ -6877,6 +7102,10 @@ PrefabInstance:
       propertyPath: areaTracker
       value: 
       objectReference: {fileID: 7901998159082700792}
+    - target: {fileID: 368065407648189038, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+      propertyPath: m_Color.a
+      value: 0.49019608
+      objectReference: {fileID: 0}
     - target: {fileID: 1374833478418969354, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
       propertyPath: m_IsActive
       value: 0
@@ -6905,6 +7134,10 @@ PrefabInstance:
       propertyPath: m_RaycastTarget
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2492486896046900213, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+      propertyPath: m_Color.a
+      value: 0.49019608
+      objectReference: {fileID: 0}
     - target: {fileID: 2672935094619173835, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
       propertyPath: m_SizeDelta.x
       value: 20
@@ -6917,6 +7150,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: 2D
       objectReference: {fileID: 0}
+    - target: {fileID: 3464710872347553721, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+      propertyPath: m_Color.a
+      value: 0.49019608
+      objectReference: {fileID: 0}
     - target: {fileID: 4245949900444245484, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
       propertyPath: m_SizeDelta.x
       value: 20
@@ -6924,6 +7161,14 @@ PrefabInstance:
     - target: {fileID: 4245949900444245484, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
       propertyPath: m_SizeDelta.y
       value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 4818519612615788205, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+      propertyPath: m_Color.a
+      value: 0.49019608
+      objectReference: {fileID: 0}
+    - target: {fileID: 5038679891268154258, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+      propertyPath: m_Color.a
+      value: 0.49019608
       objectReference: {fileID: 0}
     - target: {fileID: 5986500612351888916, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
       propertyPath: m_Color.a
@@ -6993,9 +7238,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6456507250230958496, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+      propertyPath: m_Color.a
+      value: 0.49019608
+      objectReference: {fileID: 0}
     - target: {fileID: 6562576401533800575, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
       propertyPath: m_Name
       value: Forward Icon Loading
+      objectReference: {fileID: 0}
+    - target: {fileID: 7022255560202236839, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+      propertyPath: m_Color.a
+      value: 0.49019608
       objectReference: {fileID: 0}
     - target: {fileID: 7818225578643831759, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
       propertyPath: m_UiScaleMode
@@ -7081,6 +7334,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 150
       objectReference: {fileID: 0}
+    - target: {fileID: 9181954044944544049, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+      propertyPath: m_Color.a
+      value: 0.49019608
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects:
@@ -7093,6 +7350,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4328760720676941412, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
       insertIndex: 2
       addedObject: {fileID: 755067889630246270}
+    - targetCorrespondingSourceObject: {fileID: 9086424121143111248, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 112711385618730749}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
 --- !u!1 &267122386548206035 stripped
@@ -7255,6 +7515,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+--- !u!224 &4980519221445086401 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9086424121143111248, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}
+  m_PrefabInstance: {fileID: 4253418128869679761}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1 &5258953884799793108 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8357735265550013765, guid: 0f0165e6f00e88846a64270a98aeb55c, type: 3}

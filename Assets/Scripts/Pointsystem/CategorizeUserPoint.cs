@@ -24,20 +24,20 @@ public class CategorizeUserPoint : MonoBehaviour
 
         [Header("Cooldown Settings")]
 
-        [Tooltip("How many seconds needs to pass before the player can receive the cooldown bonus.")]
-        public float CooldownTimer;
+        [Tooltip("How many seconds needs to pass before the player can receive the re-enter bonus.")]
+        public float ReEnterTimer;
 
-        [Tooltip("The timer itself, counting while outside interestpoint, working with CooldownTimer. Counting Up")]
-        public float CooldownTimerCurrent;
+        [Tooltip("The timer itself, counting while outside interestpoint, working with ReEnterTimer. Counting Up")]
+        public float ReEnterTimerCurrent;
 
-        [Tooltip("Points awarded when entering after the cooldown has finished")]
-        public float CooldownBonus;
+        [Tooltip("Points awarded when entering after the timer has finished")]
+        public float ReEnterBonus;
 
-        [Tooltip("State Checking if the Cooldown is ready, so next time it enters the player gets a bonus")]
-        public bool CooldownReady;
+        [Tooltip("State Checking if the Bonus is ready, so next time it enters the player gets points")]
+        public bool ReEnterBonusReady;
 
         [Tooltip("State Checking if player has recieved CooldownBonus")]
-        public bool CoolDownBonusRecieved;
+        public bool ReEnterBonusRecieved;
 
         [Header("Runtime State")]
 
@@ -49,7 +49,7 @@ public class CategorizeUserPoint : MonoBehaviour
         [Tooltip("State Which checks if the player has interacted with the current Interestpoint")]
         public bool HasInteracted;
         [Tooltip("State Which checks if the player has recieved penalty for the current interestpoint")]
-        public bool HasPenalty;
+        public bool HasRecievedPenalty;
 
         [Tooltip("Total points gained or lost by this interest point state.")]
         public float PointsEarnedOrLost;
@@ -107,7 +107,12 @@ public class CategorizeUserPoint : MonoBehaviour
             SaveSystem.SavePointValue(
                 PointID,
                 SceneNames[i],
-                SceneStates[i].PointsEarnedOrLost
+                SceneStates[i].PointsEarnedOrLost,
+
+                SceneStates[i].HasReadAndRecievedPoints,
+                SceneStates[i].ReEnterBonusRecieved,
+                SceneStates[i].HasInteracted,
+                SceneStates[i].HasRecievedPenalty
             );
         }
     }
@@ -131,15 +136,15 @@ public class CategorizeUserPoint : MonoBehaviour
         // COOLDOWN TIMER
         // Only counts after the player has exited the interest point.
         //Starts if the player has left interestpoint, not inside and cooldown NOT is ready
-        if (CurrentState.HasExitedInterestPoint && !CurrentState.IsInsideInterestPoint && !CurrentState.CooldownReady)
+        if (CurrentState.HasExitedInterestPoint && !CurrentState.IsInsideInterestPoint && !CurrentState.ReEnterBonusReady)
         {
-            CurrentState.CooldownTimerCurrent += Time.deltaTime;
+            CurrentState.ReEnterTimerCurrent += Time.deltaTime;
 
-            if (CurrentState.CooldownTimerCurrent >= CurrentState.CooldownTimer)
+            if (CurrentState.ReEnterTimerCurrent >= CurrentState.ReEnterTimer)
             {
-                CurrentState.CooldownTimerCurrent = CurrentState.CooldownTimer;
+                CurrentState.ReEnterTimerCurrent = CurrentState.ReEnterTimer;
 
-                CurrentState.CooldownReady = true;
+                CurrentState.ReEnterBonusReady = true;
             }
         }
 
@@ -163,6 +168,12 @@ public class CategorizeUserPoint : MonoBehaviour
                 if (!CurrentState.HasReadAndRecievedPoints)
                 {
                     CurrentState.HasReadAndRecievedPoints = true;
+
+                    if (CurrentState.HasRecievedPenalty == true)
+                    {
+                        //If person has read but recieved penalty beforehand nullify the penalty loss
+                        GainPoints(Penalty);
+                    }
 
                     GainPoints(CompletionBonus);
                 }
@@ -231,16 +242,16 @@ public class CategorizeUserPoint : MonoBehaviour
 
         // COOLDOWN BONUS
         //Checks if timer has reached and gives a one time point bonus
-        if (CurrentState.CooldownReady)
+        if (CurrentState.ReEnterBonusReady)
         {
-            if(!CurrentState.CoolDownBonusRecieved)
+            if(!CurrentState.ReEnterBonusRecieved)
             {
-                GainPoints(CurrentState.CooldownBonus);
-                CurrentState.CoolDownBonusRecieved = true;
+                GainPoints(CurrentState.ReEnterBonus);
+                CurrentState.ReEnterBonusRecieved = true;
             }
             
-            CurrentState.CooldownReady = false;
-            CurrentState.CooldownTimerCurrent = 0f;
+            CurrentState.ReEnterBonusReady = false;
+            CurrentState.ReEnterTimerCurrent = 0f;
         }
 
         // FIRST INTERACTION BONUS
@@ -274,16 +285,16 @@ public class CategorizeUserPoint : MonoBehaviour
         CurrentState.IsInsideInterestPoint = false;
 
         // Start the cooldown timer on exit.
-        CurrentState.CooldownTimerCurrent = 0f;
-        CurrentState.CooldownReady = false;
+        CurrentState.ReEnterTimerCurrent = 0f;
+        CurrentState.ReEnterBonusReady = false;
 
         // Apply penalty if the dwell timer was not completed.
         if (!CurrentState.TimerCompleted && !CurrentState.HasReadAndRecievedPoints)
         {
-            if (!CurrentState.HasPenalty)
+            if (!CurrentState.HasRecievedPenalty)
             {
                 LosePoints(Penalty);
-                CurrentState.HasPenalty = true;
+                CurrentState.HasRecievedPenalty = true;
             }
         }
 
@@ -304,8 +315,8 @@ public class CategorizeUserPoint : MonoBehaviour
         CurrentState.HasExitedInterestPoint = true;
 
         // Start cooldown timer from zero.
-        CurrentState.CooldownTimerCurrent = 0f;
-        CurrentState.CooldownReady = false;
+        CurrentState.ReEnterTimerCurrent = 0f;
+        CurrentState.ReEnterBonusReady = false;
     }
 
     // Returns the number of unique interest points interacted with. Used to figure out if a penalty should be recived for interacting with no points
