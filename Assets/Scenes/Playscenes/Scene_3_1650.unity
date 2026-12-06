@@ -12949,9 +12949,17 @@ PrefabInstance:
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
-    m_AddedGameObjects: []
+    m_AddedGameObjects:
+    - targetCorrespondingSourceObject: {fileID: 3423789880162477111, guid: 9174a4a6eb1cccc449f3df41f46be20b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1475054633}
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 9174a4a6eb1cccc449f3df41f46be20b, type: 3}
+--- !u!4 &368962209 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 3423789880162477111, guid: 9174a4a6eb1cccc449f3df41f46be20b, type: 3}
+  m_PrefabInstance: {fileID: 368962208}
+  m_PrefabAsset: {fileID: 0}
 --- !u!43 &370538482
 Mesh:
   m_ObjectHideFlags: 0
@@ -49703,6 +49711,72 @@ PrefabInstance:
 Transform:
   m_CorrespondingSourceObject: {fileID: 6681536156170749001, guid: 9ab54fb68eb2847fb8814ed4a11978ae, type: 3}
   m_PrefabInstance: {fileID: 1473064297}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &1475054632
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 368962209}
+    m_Modifications:
+    - target: {fileID: 1000000000000000001, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_Name
+      value: IP Sound Trigger
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1000000000000000003, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+      propertyPath: eventName
+      value: Play_Church_Bell
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+--- !u!4 &1475054633 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 1000000000000000002, guid: 2766372533d6465b9db4e42311a80eec, type: 3}
+  m_PrefabInstance: {fileID: 1475054632}
   m_PrefabAsset: {fileID: 0}
 --- !u!1 &1496588387
 GameObject:

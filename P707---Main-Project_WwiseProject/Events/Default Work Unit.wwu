@@ -68,6 +68,28 @@
 						</Action>
 					</ChildrenList>
 				</Event>
+				<Event Name="Play_Seagull" ID="{7BB065A7-94A9-4153-BF62-DA8ED95CC62C}">
+					<ChildrenList>
+						<Action Name="" ID="{DB8BA7C2-3073-43B0-A5B2-305182F0EF95}" ShortID="801713753">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="Seagull" ID="{0196A21A-4E0E-4151-AC1D-D6692C687DA4}" WorkUnitID="{F6E9921B-A458-4A4D-97D5-9A7D9972FA9B}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
+				<Event Name="Play_IP_Build" ID="{0DFBA081-F54B-4425-994A-13C1659FB21C}">
+					<ChildrenList>
+						<Action Name="" ID="{FAD300B8-4B0A-47F9-93C9-3C2AFEE3AE98}" ShortID="863476753">
+							<ReferenceList>
+								<Reference Name="Target">
+									<ObjectRef Name="IP_Build" ID="{03242F2F-44F5-49A6-8286-7B5F4EC3C11A}" WorkUnitID="{F6E9921B-A458-4A4D-97D5-9A7D9972FA9B}"/>
+								</Reference>
+							</ReferenceList>
+						</Action>
+					</ChildrenList>
+				</Event>
 			</ChildrenList>
 		</WorkUnit>
 	</Events>

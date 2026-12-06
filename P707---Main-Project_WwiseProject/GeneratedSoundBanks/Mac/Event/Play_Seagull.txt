@@ -1,0 +1,6 @@
+Event	ID	Name			Wwise Object Path	Notes
+	1140525051	Play_Seagull			\Default Work Unit\Play_Seagull	
+
+Streamed Audio	ID	Name	Audio source file	Generated audio file	Wwise Object Path	Notes
+	242617865	Seagull	.cache\97\{971A38EF-4550-F5A8-DD2C-26B620F60569}.wem	242617865.wem	\Containers\Default Work Unit\Animals\Seagull	
+

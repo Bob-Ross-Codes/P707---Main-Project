@@ -1,0 +1,48 @@
+{
+ "SoundBanksInfo": {
+  "Platform": "Mac",
+  "BasePlatform": "Mac",
+  "SchemaVersion": "16",
+  "SoundBankVersion": "172",
+  "SoundBanks": [
+   {
+    "Id": "877503624",
+    "Type": "Event",
+    "GUID": "{0DFBA081-F54B-4425-994A-13C1659FB21C}",
+    "Language": "SFX",
+    "Hash": "{D347C879-0D23-DB27-200A-610B6B1A66BA}",
+    "ObjectPath": "Play_IP_Build",
+    "ShortName": "Play_IP_Build",
+    "Path": "Event/Play_IP_Build.bnk",
+    "Media": [
+     {
+      "Id": "424528867",
+      "Language": "SFX",
+      "Streaming": "true",
+      "Location": "Loose",
+      "ShortName": "Interest Points\\IP_Build.wav",
+      "Path": "Media/424528867.wem",
+      "CachePath": "22/{227634E8-86D2-720E-C9F3-4DD3F5BA28A3}.wem"
+     }
+    ],
+    "Events": [
+     {
+      "Id": "877503624",
+      "Name": "Play_IP_Build",
+      "ObjectPath": "\\Events\\Default Work Unit\\Play_IP_Build",
+      "GUID": "{0DFBA081-F54B-4425-994A-13C1659FB21C}",
+      "DurationType": "OneShot",
+      "DurationMin": "2.0290208",
+      "DurationMax": "2.0290208",
+      "MediaRefs": [
+       {
+        "Id": "424528867"
+       }
+      ]
+     }
+    ]
+   }
+  ],
+  "FileHash": "{5AF65F5F-7688-93CB-D50C-60C40C7D6BF3}"
+ }
+}

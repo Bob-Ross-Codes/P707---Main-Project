@@ -120,6 +120,78 @@
 								<ActiveSource Name="Birds" ID="{931F9511-50E5-48AE-AA61-D63AA949B86F}" Platform="Linked"/>
 							</ActiveSourceList>
 						</Sound>
+						<Sound Name="Seagull" ID="{0196A21A-4E0E-4151-AC1D-D6692C687DA4}" ShortID="322262983">
+							<PropertyList>
+								<Property Name="3DPosition" Type="int16" Value="1"/>
+								<Property Name="3DSpatialization" Type="int16" Value="1"/>
+								<Property Name="IsStreamingEnabled" Type="bool">
+									<ValueList>
+										<Value>True</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7406BB7B-08AA-4828-8AD5-E96E108E4D13}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="Ambience" ID="{60F405B7-0E96-4D90-A135-B36F51AFD517}" WorkUnitID="{4A32BEAA-3CEB-4DFF-BEDB-A9E9155EE3CC}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="IP sound 4000 Seagull TV" ID="{091ABCC8-6CDE-4604-B2AE-E8E92294E6AE}">
+									<Language>SFX</Language>
+									<AudioFile>Animals\IP sound 4000 Seagull TV.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="242617865"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<PositioningInfo>
+								<Position Name="" ID="{F15B7096-03AD-4A4F-B767-B6E2B28DCD90}"/>
+							</PositioningInfo>
+							<ActiveSourceList>
+								<ActiveSource Name="IP sound 4000 Seagull TV" ID="{091ABCC8-6CDE-4604-B2AE-E8E92294E6AE}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
+					</ChildrenList>
+				</Folder>
+				<Folder Name="Interest Points" ID="{8E55793C-CBAA-4A30-AD0E-DF03C1CFCBB4}" ShortID="437893122">
+					<ChildrenList>
+						<Sound Name="IP_Build" ID="{03242F2F-44F5-49A6-8286-7B5F4EC3C11A}" ShortID="1023540089">
+							<PropertyList>
+								<Property Name="3DPosition" Type="int16" Value="1"/>
+								<Property Name="3DSpatialization" Type="int16" Value="1"/>
+								<Property Name="IsStreamingEnabled" Type="bool">
+									<ValueList>
+										<Value>True</Value>
+									</ValueList>
+								</Property>
+							</PropertyList>
+							<ReferenceList>
+								<Reference Name="Conversion">
+									<ObjectRef Name="Default Conversion Settings" ID="{6D1B890C-9826-4384-BF07-C15223E9FB56}" WorkUnitID="{7406BB7B-08AA-4828-8AD5-E96E108E4D13}"/>
+								</Reference>
+								<Reference Name="OutputBus">
+									<ObjectRef Name="SFX" ID="{3E0C36AD-46B5-4CFD-9664-EB8A285CA060}" WorkUnitID="{4A32BEAA-3CEB-4DFF-BEDB-A9E9155EE3CC}"/>
+								</Reference>
+							</ReferenceList>
+							<ChildrenList>
+								<AudioFileSource Name="IP_Build" ID="{B587520B-DAF9-4124-A61C-01F101955F58}">
+									<Language>SFX</Language>
+									<AudioFile>Interest Points\IP_Build.wav</AudioFile>
+									<MediaIDList>
+										<MediaID ID="424528867"/>
+									</MediaIDList>
+								</AudioFileSource>
+							</ChildrenList>
+							<PositioningInfo>
+								<Position Name="" ID="{55CEFFB9-A34F-4892-952A-C0F02A349C0E}"/>
+							</PositioningInfo>
+							<ActiveSourceList>
+								<ActiveSource Name="IP_Build" ID="{B587520B-DAF9-4124-A61C-01F101955F58}" Platform="Linked"/>
+							</ActiveSourceList>
+						</Sound>
 					</ChildrenList>
 				</Folder>
 			</ChildrenList>
