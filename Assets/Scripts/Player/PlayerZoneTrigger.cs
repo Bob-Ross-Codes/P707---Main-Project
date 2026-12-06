@@ -53,7 +53,7 @@ public class PlayerZoneTrigger : MonoBehaviour
         if (isPlayerInside && targetPlayerCollider != null && other == targetPlayerCollider)
         {
             // Scenario 3: While collider in (Stay)
-            Debug.Log($"[PlayerZoneTrigger] ({gameObject.name}) Player is inside collider.");
+            //Debug.Log($"[PlayerZoneTrigger] ({gameObject.name}) Player is inside collider.");
             onPlayerStay?.Invoke();
 
             // Scenario 2: Timer tracking for 10s (or custom duration)
@@ -85,14 +85,14 @@ public class PlayerZoneTrigger : MonoBehaviour
         hasTriggeredDuration = false;
 
         // Scenario 1: Standard Enter
-        Debug.Log($"[PlayerZoneTrigger] ({gameObject.name}) Player entered the collider.");
+        //Debug.Log($"[PlayerZoneTrigger] ({gameObject.name}) Player entered the collider.");
         onPlayerEnter?.Invoke();
 
         // Scenario 5: Unique First Enter
         if (!hasEnteredEver)
         {
             hasEnteredEver = true;
-            Debug.Log($"[PlayerZoneTrigger] ({gameObject.name}) FIRST TIME enter triggered!");
+            //Debug.Log($"[PlayerZoneTrigger] ({gameObject.name}) FIRST TIME enter triggered!");
             onFirstTimeEnter?.Invoke();
         }
     }
@@ -104,14 +104,14 @@ public class PlayerZoneTrigger : MonoBehaviour
         isPlayerInside = false;
 
         // Scenario 4: Standard Exit
-        Debug.Log($"[PlayerZoneTrigger] ({gameObject.name}) Player exited the collider.");
+        //Debug.Log($"[PlayerZoneTrigger] ({gameObject.name}) Player exited the collider.");
         onPlayerExit?.Invoke();
 
         // Scenario 6: Unique First Exit
         if (!hasExitedEver)
         {
             hasExitedEver = true;
-            Debug.Log($"PlayerZoneTrigger] ({gameObject.name}) FIRST TIME exit triggered");
+            //Debug.Log($"PlayerZoneTrigger] ({gameObject.name}) FIRST TIME exit triggered");
             onFirstTimeExit?.Invoke();
         }
     }
