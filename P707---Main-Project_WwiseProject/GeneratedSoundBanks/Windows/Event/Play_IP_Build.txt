@@ -1,0 +1,6 @@
+Event	ID	Name			Wwise Object Path	Notes
+	877503624	Play_IP_Build			\Default Work Unit\Play_IP_Build	
+
+Streamed Audio	ID	Name	Audio source file	Generated audio file	Wwise Object Path	Notes
+	424528867	IP_Build	.cache\22\{227634E8-86D2-720E-C9F3-4DD3F5BA28A3}.wem	424528867.wem	\Containers\Default Work Unit\Interest Points\IP_Build	
+

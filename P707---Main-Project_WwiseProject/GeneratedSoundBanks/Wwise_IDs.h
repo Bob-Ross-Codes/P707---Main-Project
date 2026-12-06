@@ -19,6 +19,7 @@ namespace AK
         static const AkUniqueID FOREST = 491961918U;
         static const AkUniqueID PLAY_CHURCH_BELL = 82652465U;
         static const AkUniqueID PLAY_FOOTSTEP = 1602358412U;
+        static const AkUniqueID PLAY_IP_BUILD = 877503624U;
         static const AkUniqueID PLAY_SEAGULL = 1140525051U;
         static const AkUniqueID PLAY_TALK_MURMUR = 1309368419U;
         static const AkUniqueID PLAY_TOWN_AMBIENCE = 3675968581U;
