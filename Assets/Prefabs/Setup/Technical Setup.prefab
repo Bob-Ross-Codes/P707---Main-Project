@@ -3196,11 +3196,11 @@ MonoBehaviour:
   - Scene_2_1130
   - Scene_3_1650
   SceneStates:
-  - InterestPoint_TimeAmount: 30
+  - InterestPoint_TimeAmount: 63
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    ReEnterTimer: 0
+    ReEnterTimer: 10
     ReEnterTimerCurrent: 0
     ReEnterBonus: 0
     ReEnterBonusReady: 0
@@ -3210,11 +3210,11 @@ MonoBehaviour:
     HasInteracted: 0
     HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
-  - InterestPoint_TimeAmount: 30
+  - InterestPoint_TimeAmount: 50
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    ReEnterTimer: 0
+    ReEnterTimer: 10
     ReEnterTimerCurrent: 0
     ReEnterBonus: 0
     ReEnterBonusReady: 0
@@ -3224,11 +3224,11 @@ MonoBehaviour:
     HasInteracted: 0
     HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
-  - InterestPoint_TimeAmount: 30
+  - InterestPoint_TimeAmount: 50
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    ReEnterTimer: 0
+    ReEnterTimer: 10
     ReEnterTimerCurrent: 0
     ReEnterBonus: 0
     ReEnterBonusReady: 0
@@ -6342,11 +6342,11 @@ MonoBehaviour:
   - Scene_2_1130
   - Scene_3_1650
   SceneStates:
-  - InterestPoint_TimeAmount: 30
+  - InterestPoint_TimeAmount: 43
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    ReEnterTimer: 0
+    ReEnterTimer: 10
     ReEnterTimerCurrent: 0
     ReEnterBonus: 0
     ReEnterBonusReady: 0
@@ -6356,11 +6356,11 @@ MonoBehaviour:
     HasInteracted: 0
     HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
-  - InterestPoint_TimeAmount: 30
+  - InterestPoint_TimeAmount: 58
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    ReEnterTimer: 0
+    ReEnterTimer: 10
     ReEnterTimerCurrent: 0
     ReEnterBonus: 0
     ReEnterBonusReady: 0
@@ -6370,11 +6370,11 @@ MonoBehaviour:
     HasInteracted: 0
     HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
-  - InterestPoint_TimeAmount: 30
+  - InterestPoint_TimeAmount: 27
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    ReEnterTimer: 0
+    ReEnterTimer: 10
     ReEnterTimerCurrent: 0
     ReEnterBonus: 0
     ReEnterBonusReady: 0
@@ -7030,11 +7030,11 @@ MonoBehaviour:
   - Scene_2_1130
   - Scene_3_1650
   SceneStates:
-  - InterestPoint_TimeAmount: 30
+  - InterestPoint_TimeAmount: 45
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    ReEnterTimer: 0
+    ReEnterTimer: 10
     ReEnterTimerCurrent: 0
     ReEnterBonus: 0
     ReEnterBonusReady: 0
@@ -7044,11 +7044,11 @@ MonoBehaviour:
     HasInteracted: 0
     HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
-  - InterestPoint_TimeAmount: 30
+  - InterestPoint_TimeAmount: 53
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    ReEnterTimer: 0
+    ReEnterTimer: 10
     ReEnterTimerCurrent: 0
     ReEnterBonus: 0
     ReEnterBonusReady: 0
@@ -7058,11 +7058,11 @@ MonoBehaviour:
     HasInteracted: 0
     HasRecievedPenalty: 0
     PointsEarnedOrLost: 0
-  - InterestPoint_TimeAmount: 30
+  - InterestPoint_TimeAmount: 44
     TimeAmount_Timer: 0
     TimerCompleted: 0
     HasReadAndRecievedPoints: 0
-    ReEnterTimer: 0
+    ReEnterTimer: 10
     ReEnterTimerCurrent: 0
     ReEnterBonus: 0
     ReEnterBonusReady: 0

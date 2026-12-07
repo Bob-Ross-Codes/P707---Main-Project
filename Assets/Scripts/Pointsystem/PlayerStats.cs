@@ -85,7 +85,7 @@ public class PlayerStats : MonoBehaviour
         }
         // ENABLE TO CREATE SAVEFILE!!!!*****************************************************************************************************************************************************************************************************************************************************************************************************
         SaveSystem.SaveNoInteractionAmount(PenaltyNoInteractAmount);
-        //SaveSystem.SaveAsNewFile();
+        SaveSystem.SaveAsNewFile();
     }
 
     private void Awake()
