@@ -69,23 +69,45 @@ public class PlayerStats : MonoBehaviour
 
     private void OnApplicationQuit()
     {
-        Debug.Log("All Stats Are Saved"); 
-        // If player ends on a spesific scene it saves the point value before ending
-        if (currentSceneIndex == 1)
+        Debug.Log("Saving all player data...");
+
+        // Save all interest point values first.
+        CategorizeUserPoint[] allPoints =
+            FindObjectsByType<CategorizeUserPoint>(
+                FindObjectsSortMode.None
+            );
+
+        foreach (CategorizeUserPoint point in allPoints)
+        {
+            point.SaveAllPointValues();
+        }
+
+        // Save the current scene score.
+        int sceneIndex =
+            SceneManager.GetActiveScene().buildIndex;
+
+        if (sceneIndex == 1)
         {
             SaveSystem.SaveStat1(Playerpoints);
         }
-        else if (currentSceneIndex == 2)
+        else if (sceneIndex == 2)
         {
             SaveSystem.SaveStat2(Playerpoints);
         }
-        else if (currentSceneIndex == 3)
+        else if (sceneIndex == 3)
         {
             SaveSystem.SaveStat3(Playerpoints);
         }
-        // ENABLE TO CREATE SAVEFILE!!!!*****************************************************************************************************************************************************************************************************************************************************************************************************
-        SaveSystem.SaveNoInteractionAmount(PenaltyNoInteractAmount);
+
+        // Save the penalty amount.
+        SaveSystem.SaveNoInteractionAmount(
+            PenaltyNoInteractAmount
+        );
+
+        // Write everything to the JSON file ONCE.
         SaveSystem.SaveAsNewFile();
+
+        Debug.Log("All stats saved!");
     }
 
     private void Awake()

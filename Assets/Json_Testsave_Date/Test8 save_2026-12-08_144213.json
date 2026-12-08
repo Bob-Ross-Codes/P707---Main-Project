@@ -1,0 +1,98 @@
+{
+    "Scene_1_Score": -5.0,
+    "Scene_2_Score": -5.0,
+    "Scene_3_Score": -5.0,
+    "PenaltyNoInteractAmount": 0.0,
+    "PointValues": [
+        {
+            "HasReadAndRecievedPoints": false,
+            "ReEnterBonusRecieved": false,
+            "HasInteracted": true,
+            "HasRecievedPenalty": true,
+            "PointID": "Left_Collider",
+            "SceneName": "Scene_1_4000",
+            "PointsEarnedOrLost": -2.0,
+            "TimeSpentInPoint": 18.96387481689453
+        },
+        {
+            "HasReadAndRecievedPoints": false,
+            "ReEnterBonusRecieved": false,
+            "HasInteracted": true,
+            "HasRecievedPenalty": true,
+            "PointID": "Left_Collider",
+            "SceneName": "Scene_2_1130",
+            "PointsEarnedOrLost": -2.0,
+            "TimeSpentInPoint": 6.197230339050293
+        },
+        {
+            "HasReadAndRecievedPoints": false,
+            "ReEnterBonusRecieved": false,
+            "HasInteracted": true,
+            "HasRecievedPenalty": true,
+            "PointID": "Left_Collider",
+            "SceneName": "Scene_3_1650",
+            "PointsEarnedOrLost": -2.0,
+            "TimeSpentInPoint": 13.871977806091309
+        },
+        {
+            "HasReadAndRecievedPoints": false,
+            "ReEnterBonusRecieved": false,
+            "HasInteracted": true,
+            "HasRecievedPenalty": true,
+            "PointID": "Right_Collider",
+            "SceneName": "Scene_1_4000",
+            "PointsEarnedOrLost": -2.0,
+            "TimeSpentInPoint": 17.947195053100587
+        },
+        {
+            "HasReadAndRecievedPoints": false,
+            "ReEnterBonusRecieved": false,
+            "HasInteracted": true,
+            "HasRecievedPenalty": true,
+            "PointID": "Right_Collider",
+            "SceneName": "Scene_2_1130",
+            "PointsEarnedOrLost": -2.0,
+            "TimeSpentInPoint": 19.245622634887697
+        },
+        {
+            "HasReadAndRecievedPoints": false,
+            "ReEnterBonusRecieved": false,
+            "HasInteracted": true,
+            "HasRecievedPenalty": true,
+            "PointID": "Right_Collider",
+            "SceneName": "Scene_3_1650",
+            "PointsEarnedOrLost": -2.0,
+            "TimeSpentInPoint": 13.94340991973877
+        },
+        {
+            "HasReadAndRecievedPoints": false,
+            "ReEnterBonusRecieved": false,
+            "HasInteracted": true,
+            "HasRecievedPenalty": true,
+            "PointID": "Mid_Collider",
+            "SceneName": "Scene_1_4000",
+            "PointsEarnedOrLost": -2.0,
+            "TimeSpentInPoint": 25.772323608398439
+        },
+        {
+            "HasReadAndRecievedPoints": false,
+            "ReEnterBonusRecieved": false,
+            "HasInteracted": true,
+            "HasRecievedPenalty": true,
+            "PointID": "Mid_Collider",
+            "SceneName": "Scene_2_1130",
+            "PointsEarnedOrLost": -2.0,
+            "TimeSpentInPoint": 8.59914779663086
+        },
+        {
+            "HasReadAndRecievedPoints": false,
+            "ReEnterBonusRecieved": false,
+            "HasInteracted": true,
+            "HasRecievedPenalty": true,
+            "PointID": "Mid_Collider",
+            "SceneName": "Scene_3_1650",
+            "PointsEarnedOrLost": -2.0,
+            "TimeSpentInPoint": 25.249252319335939
+        }
+    ]
+}

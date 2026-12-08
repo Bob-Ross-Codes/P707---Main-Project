@@ -92,7 +92,7 @@ public class CategorizeUserPoint : MonoBehaviour
     private static string TrackedSceneName;
 
 
-    private void OnApplicationQuit()
+    public void SaveAllPointValues()
     {
         if (SceneStates == null || SceneNames == null)
             return;
