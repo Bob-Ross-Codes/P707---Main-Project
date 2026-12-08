@@ -16,6 +16,7 @@ public class PointValueData
     public string PointID;
     public string SceneName;
     public float PointsEarnedOrLost;
+    public float TimeSpentInPoint;
 }
 
 [System.Serializable]
@@ -80,6 +81,7 @@ public static class SaveSystem
      string pointID,
      string sceneName,
      float points,
+     float timespent,
      bool hasReadAndReceivedPoints,
      bool reEnterBonusReceived,
      bool hasInteracted,
@@ -104,6 +106,8 @@ public static class SaveSystem
             // Update the existing values.
             existing.PointsEarnedOrLost = points;
 
+            existing.TimeSpentInPoint = timespent;
+
             existing.HasReadAndRecievedPoints =
                 hasReadAndReceivedPoints;
 
@@ -126,6 +130,8 @@ public static class SaveSystem
 
             newEntry.PointsEarnedOrLost = points;
 
+            newEntry.TimeSpentInPoint = timespent;
+
             newEntry.HasReadAndRecievedPoints =
                 hasReadAndReceivedPoints;
 
@@ -147,6 +153,7 @@ public static class SaveSystem
             "Saved point: " + pointID +
             " | Scene: " + sceneName +
             " | Value: " + points +
+            " | Value: " + timespent +
             " | Read: " + hasReadAndReceivedPoints +
             " | ReEnterBonus: " + reEnterBonusReceived +
             " | Interacted: " + hasInteracted +

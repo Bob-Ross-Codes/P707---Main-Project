@@ -53,6 +53,9 @@ public class CategorizeUserPoint : MonoBehaviour
 
         [Tooltip("Total points gained or lost by this interest point state.")]
         public float PointsEarnedOrLost;
+
+        [Tooltip("Total time spent in Interestpoint")]
+        public float TimeSpentInPoint;
     }
 
     [Header("Interest Point ID")]
@@ -108,6 +111,7 @@ public class CategorizeUserPoint : MonoBehaviour
                 PointID,
                 SceneNames[i],
                 SceneStates[i].PointsEarnedOrLost,
+                SceneStates[i].TimeSpentInPoint,
 
                 SceneStates[i].HasReadAndRecievedPoints,
                 SceneStates[i].ReEnterBonusRecieved,
@@ -130,8 +134,18 @@ public class CategorizeUserPoint : MonoBehaviour
         //Update Scenestate (otherwise return
         UpdateSceneState();
 
+        // Check if a valid state exists
         if (CurrentState == null)
             return;
+
+        // Stop here if the player is outside
+        if (!CurrentState.IsInsideInterestPoint)
+            return;
+
+        // TOTAL TIME SPENT IN INTEREST POINT
+        // Continuously counts up while the player is inside.
+        // Never resets when exiting or re-entering.
+        CurrentState.TimeSpentInPoint += Time.deltaTime;
 
         // COOLDOWN TIMER
         // Only counts after the player has exited the interest point.
